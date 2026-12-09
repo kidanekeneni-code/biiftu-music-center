@@ -7,7 +7,8 @@ export interface User { id: string; name: string; email: string; password: strin
 export interface PlanItem { id: string; courseId: string; day: string; time: string; note: string }
 export interface Attendance { id: string; studentId: string; courseId: string; date: string; status: "Present" | "Absent" }
 export interface Announcement { id: string; title: string; body: string; kind: "graduation" | "general"; date: string; author: string }
-export interface Data { courses: Course[]; teachers: Teacher[]; users: User[]; plans: PlanItem[]; attendance: Attendance[]; announcements: Announcement[]; currentUserId: string | null }
+export interface AppNotification { id: string; userId: string; title: string; body: string; date: string; createdAt: number; read: boolean; target?: "dashboard" | "announcements" }
+export interface Data { courses: Course[]; teachers: Teacher[]; users: User[]; plans: PlanItem[]; attendance: Attendance[]; announcements: Announcement[]; notifications: AppNotification[]; currentUserId: string | null }
 
 export const NO_GRADUATES = "No graduates yet — our first graduation announcements will appear here.";
 
@@ -43,6 +44,14 @@ export const seed: Data = {
   announcements: [
     { id: "a1", title: "Welcome to our first round", body: "Classes for our first round have started. Welcome to all new students!", kind: "general", date: today, author: "Admin" },
   ],
+  // One welcome notification per demo user, so the bell is not empty on first sign-in.
+  // The admin also sees the demo student's registration, as they would for a real one.
+  notifications: [
+    { id: "n-welcome-student", userId: "u-student", title: "Welcome to Biiftu", body: "Welcome to our first round. Classes have started — check your schedule.", date: today, createdAt: 1765228802000, read: false, target: "announcements" },
+    { id: "n-welcome-teacher", userId: "u-teacher", title: "Welcome to Biiftu", body: "Welcome to our first round. Your classes are ready in your dashboard.", date: today, createdAt: 1765228802000, read: false, target: "announcements" },
+    { id: "n-welcome-admin", userId: "u-admin", title: "Welcome to Biiftu", body: "Welcome to our first round. Classes have started.", date: today, createdAt: 1765228802000, read: false, target: "announcements" },
+    { id: "n-reg-demo", userId: "u-admin", title: "New registration", body: "Demo Student registered for Keyboard.", date: today, createdAt: 1765228801000, read: false, target: "dashboard" },
+  ],
   currentUserId: null,
 };
 
@@ -56,7 +65,11 @@ function load() {
   loaded = true;
   try {
     const raw = window.localStorage.getItem(KEY);
-    if (raw) state = { ...seed, ...(JSON.parse(raw) as Partial<Data>) };
+    if (raw) {
+      const parsed = JSON.parse(raw) as Partial<Data>;
+      // Older saved data has no notifications array — fall back to the seed ones.
+      state = { ...seed, ...parsed, notifications: parsed.notifications ?? seed.notifications };
+    }
   } catch { /* keep seed */ }
 }
 
@@ -94,10 +107,80 @@ export function signOut() { update((d) => ({ ...d, currentUserId: null })); }
 
 export function registerStudent(input: { name: string; email: string; password: string; phone: string; courseId: string }): { ok: true } | { ok: false; error: string } {
   load();
-  if (state.users.some((u) => u.email.toLowerCase() === input.email.trim().toLowerCase())) return { ok: false, error: "This email is already registered. Please sign in." };
+  const name = input.name.trim();
+  const email = input.email.trim();
+  if (!name) return { ok: false, error: "Please enter your full name." };
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return { ok: false, error: "Please enter a valid email address." };
+  if (input.password.length < 6) return { ok: false, error: "Password must be at least 6 characters." };
+  if (state.users.some((u) => u.email.toLowerCase() === email.toLowerCase())) return { ok: false, error: "This email is already registered. Please sign in." };
   const course = state.courses.find((c) => c.id === input.courseId);
   if (!course || course.status !== "open") return { ok: false, error: "Please choose an available course." };
-  const user: User = { id: uid(), name: input.name.trim(), email: input.email.trim(), password: input.password, phone: input.phone.trim(), role: "student", courseId: input.courseId, registeredAt: new Date().toISOString().slice(0, 10) };
-  update((d) => ({ ...d, users: [...d.users, user], currentUserId: user.id }));
+  const user: User = { id: uid(), name, email, password: input.password, phone: input.phone.trim(), role: "student", courseId: input.courseId, registeredAt: new Date().toISOString().slice(0, 10) };
+  update((d) => {
+    const notifications: AppNotification[] = [
+      ...d.notifications,
+      // Welcome for the new student.
+      { id: uid(), userId: user.id, title: "Welcome to Biiftu", body: `Welcome, ${name}! You are registered for ${course.name}.`, date: user.registeredAt, createdAt: Date.now(), read: false, target: "announcements" },
+      // Every admin hears about a new registration.
+      ...d.users.filter((u) => u.role === "admin").map((a) => ({ id: uid(), userId: a.id, title: "New registration", body: `${name} registered for ${course.name}.`, date: user.registeredAt, createdAt: Date.now(), read: false, target: "dashboard" as const })),
+    ];
+    return { ...d, users: [...d.users, user], notifications, currentUserId: user.id };
+  });
   return { ok: true };
+}
+
+/* ---------------- Notifications ---------------- */
+
+export function unreadCount(userId: string): number {
+  load();
+  return state.notifications.filter((n) => n.userId === userId && !n.read).length;
+}
+
+export function addNotification(userId: string, title: string, body: string, target?: AppNotification["target"]) {
+  update((d) => ({
+    ...d,
+    notifications: [{ id: uid(), userId, title, body, date: new Date().toISOString().slice(0, 10), createdAt: Date.now(), read: false, target }, ...d.notifications],
+  }));
+}
+
+export function markNotificationRead(id: string) {
+  update((d) => ({ ...d, notifications: d.notifications.map((n) => (n.id === id ? { ...n, read: true } : n)) }));
+}
+
+export function markAllNotificationsRead(userId: string) {
+  update((d) => ({ ...d, notifications: d.notifications.map((n) => (n.userId === userId ? { ...n, read: true } : n)) }));
+}
+
+export function deleteNotification(id: string) {
+  update((d) => ({ ...d, notifications: d.notifications.filter((n) => n.id !== id) }));
+}
+
+export function clearNotifications(userId: string) {
+  update((d) => ({ ...d, notifications: d.notifications.filter((n) => n.userId !== userId) }));
+}
+
+/** Post an announcement and notify the right people. Graduation news goes to everyone; general news goes to all students and teachers. The author is never notified about their own post. */
+export function postAnnouncement(input: { title: string; body: string; kind: Announcement["kind"]; author: string; authorId?: string }) {
+  load();
+  const date = new Date().toISOString().slice(0, 10);
+  const announcement: Announcement = { id: uid(), title: input.title, body: input.body, kind: input.kind, date, author: input.author };
+  update((d) => {
+    const recipients = d.users.filter((u) => {
+      if (input.authorId && u.id === input.authorId) return false;
+      if (input.kind === "graduation") return true;
+      return u.role === "student" || u.role === "teacher";
+    });
+    const notifications: AppNotification[] = recipients.map((u) => ({
+      id: uid(),
+      userId: u.id,
+      title: input.kind === "graduation" ? `Graduation: ${input.title}` : `New announcement: ${input.title}`,
+      body: input.body.length > 90 ? `${input.body.slice(0, 90)}…` : input.body,
+      date,
+      createdAt: Date.now(),
+      read: false,
+      target: "announcements" as const,
+    }));
+    return { ...d, announcements: [announcement, ...d.announcements], notifications: [...notifications, ...d.notifications] };
+  });
+  return announcement;
 }
