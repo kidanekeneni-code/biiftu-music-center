@@ -1,0 +1,4 @@
+- [x] Replace drawn logo with the supplied real image in header, footer and large home logo.
+- [x] Add a small muted looping logo card on About, outside the home page.
+- [x] Check the updated pages and request redeployment.
+- [ ] GitHub sync requires owner action in Project settings → Git; this session cannot connect to an existing repository.
