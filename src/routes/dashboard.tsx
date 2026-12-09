@@ -1,9 +1,9 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { createFileRoute, Navigate } from "@tanstack/react-router";
 import { useState, type ReactNode } from "react";
 import { PageHero, btn, btnOutline, field, meta } from "@/components/site/Layout";
 import { LogoMark } from "@/components/site/Logo";
 import { AnnouncementsList } from "@/components/site/AnnouncementsList";
-import { resetDemo, uid, update, useCurrentUser, useData, type Announcement, type Teacher, type User } from "@/lib/store";
+import { postAnnouncement, resetDemo, uid, update, useCurrentUser, useData, type Announcement, type Teacher, type User } from "@/lib/store";
 
 export const Route = createFileRoute("/dashboard")({
   head: () => ({ ...meta("Dashboard — Biiftu Music Center", "Your Biiftu Music Center dashboard."), meta: [...meta("Dashboard — Biiftu Music Center", "Your dashboard.").meta, { name: "robots", content: "noindex" }] }),
@@ -14,14 +14,8 @@ const todayStr = () => new Date().toISOString().slice(0, 10);
 
 function Dashboard() {
   const user = useCurrentUser();
-  if (!user) {
-    return (
-      <>
-        <PageHero eyebrow="Dashboard" title="Please sign in" />
-        <div className="py-16 text-center"><Link to="/signin" className={btn}>Sign in</Link></div>
-      </>
-    );
-  }
+  // Not signed in? Go to Sign in — the dashboard is only for signed-in users.
+  if (!user) return <Navigate to="/signin" />;
   return (
     <>
       <PageHero eyebrow={`${user.role} dashboard`} title={`Welcome, ${user.name}`} />
@@ -152,7 +146,7 @@ function TeacherView({ user }: { user: User }) {
           )}
           {t === "Attendance" && <MarkAttendance courseIds={courseIds} />}
           {t === "Planning" && <PlanEditor courseIds={courseIds} />}
-          {t === "Announcements" && <AnnouncementEditor author={user.name} allowGraduation={false} />}
+          {t === "Announcements" && <AnnouncementEditor author={user.name} authorId={user.id} allowGraduation={false} />}
         </>
       )}
     </Tabs>
@@ -218,12 +212,12 @@ function PlanEditor({ courseIds }: { courseIds?: string[] }) {
   );
 }
 
-function AnnouncementEditor({ author, allowGraduation }: { author: string; allowGraduation: boolean }) {
+function AnnouncementEditor({ author, authorId, allowGraduation }: { author: string; authorId?: string; allowGraduation: boolean }) {
   const d = useData();
   const [f, setF] = useState<{ title: string; body: string; kind: Announcement["kind"] }>({ title: "", body: "", kind: allowGraduation ? "graduation" : "general" });
   return (
     <Panel title="Post announcement">
-      <form className="mb-6 space-y-3" onSubmit={(e) => { e.preventDefault(); update((s) => ({ ...s, announcements: [{ id: uid(), ...f, date: todayStr(), author }, ...s.announcements] })); setF({ ...f, title: "", body: "" }); }}>
+      <form className="mb-6 space-y-3" onSubmit={(e) => { e.preventDefault(); postAnnouncement({ ...f, author, authorId }); setF({ ...f, title: "", body: "" }); }}>
         {allowGraduation && (
           <select aria-label="Type" className={field} value={f.kind} onChange={(e) => setF({ ...f, kind: e.target.value as Announcement["kind"] })}>
             <option value="graduation">Graduation announcement</option>
@@ -242,6 +236,7 @@ function AnnouncementEditor({ author, allowGraduation }: { author: string; allow
 /* ---------------- Admin ---------------- */
 function AdminView() {
   const d = useData();
+  const adminUser = useCurrentUser();
   const students = d.users.filter((u) => u.role === "student").length;
   const openCourses = d.courses.filter((c) => c.status === "open").length;
   return (
@@ -260,7 +255,7 @@ function AdminView() {
           {t === "Teachers" && <Teachers />}
           {t === "Courses" && <Courses />}
           {t === "Planning" && <PlanEditor />}
-          {t === "Announcements" && <AnnouncementEditor author="Admin" allowGraduation />}
+          {t === "Announcements" && <AnnouncementEditor author="Admin" authorId={adminUser?.id} allowGraduation />}
           <div className="mt-10 text-right"><button className="text-xs uppercase tracking-widest text-muted-foreground hover:text-destructive" onClick={() => { if (confirm("Reset all demo data?")) resetDemo(); }}>Reset demo data</button></div>
         </>
       )}

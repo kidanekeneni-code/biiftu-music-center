@@ -1,7 +1,7 @@
-import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
+import { createFileRoute, Link, Navigate, useNavigate } from "@tanstack/react-router";
 import { useState } from "react";
 import { PageHero, btn, field, meta } from "@/components/site/Layout";
-import { signIn } from "@/lib/store";
+import { signIn, useCurrentUser } from "@/lib/store";
 
 export const Route = createFileRoute("/signin")({
   head: () => meta("Sign in — Biiftu Music Center", "Sign in as a student, teacher or admin."),
@@ -10,9 +10,12 @@ export const Route = createFileRoute("/signin")({
 
 function SignIn() {
   const nav = useNavigate();
+  const currentUser = useCurrentUser();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
+  // Already signed in? Go to the dashboard, don't show the form again.
+  if (currentUser) return <Navigate to="/dashboard" />;
   const go = (e: string, p: string) => {
     if (signIn(e, p)) void nav({ to: "/dashboard" });
     else setError("Wrong email or password.");
