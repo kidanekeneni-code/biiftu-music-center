@@ -1,6 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import { useState, type ReactNode } from "react";
 import { LogoMark } from "./Logo";
+import { NotificationBell } from "./NotificationBell";
 import { ThemeToggle } from "./ThemeToggle";
 import { signOut, useCurrentUser } from "@/lib/store";
 
@@ -33,6 +34,7 @@ export function SiteHeader() {
           <ThemeToggle />
           {user ? (
             <>
+              <NotificationBell />
               <Link to="/dashboard" className="rounded-sm border border-primary px-3 py-1.5 text-xs uppercase tracking-widest text-primary hover:bg-primary hover:text-primary-foreground">Dashboard</Link>
               <button onClick={signOut} className="hidden text-xs uppercase tracking-widest text-muted-foreground hover:text-primary sm:block">Sign out</button>
             </>

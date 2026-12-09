@@ -1,0 +1,128 @@
+import { useNavigate } from "@tanstack/react-router";
+import { useEffect, useRef, useState } from "react";
+import {
+  clearNotifications,
+  deleteNotification,
+  markAllNotificationsRead,
+  markNotificationRead,
+  unreadCount,
+  useCurrentUser,
+  useData,
+} from "@/lib/store";
+
+/**
+ * Notification bell. It only renders for a signed-in user — signed-out visitors
+ * never see it, not on the landing page and nowhere else.
+ * Rules (same as mange-dealer): opening the list does NOT clear the count;
+ * only opening a notification, or "Mark all as read", marks it read.
+ * Badge shows the unread count, "9+" for 10 or more, and hides at 0.
+ */
+export function NotificationBell() {
+  const user = useCurrentUser();
+  const data = useData();
+  const nav = useNavigate();
+  const [open, setOpen] = useState(false);
+  const boxRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (!open) return;
+    const onDown = (e: MouseEvent) => {
+      if (boxRef.current && !boxRef.current.contains(e.target as Node)) setOpen(false);
+    };
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setOpen(false);
+    };
+    document.addEventListener("mousedown", onDown);
+    document.addEventListener("keydown", onKey);
+    return () => {
+      document.removeEventListener("mousedown", onDown);
+      document.removeEventListener("keydown", onKey);
+    };
+  }, [open ]);
+
+  if (!user) return null;
+
+  const mine = data.notifications
+    .filter((n) => n.userId === user.id)
+    .sort((a, b) => b.createdAt - a.createdAt);
+  const unread = unreadCount(user.id);
+  const badge = unread > 9 ? "9+" : String(unread);
+
+  const openOne = (id: string, target?: "dashboard" | "announcements") => {
+    markNotificationRead(id);
+    setOpen(false);
+    if (target === "announcements") void nav({ to: "/", hash: "announcements" });
+    else void nav({ to: "/dashboard" });
+  };
+
+  return (
+    <div ref={boxRef} className="relative">
+      <button
+        type="button"
+        aria-label="Notifications"
+        title="Notifications"
+        aria-expanded={open}
+        onClick={() => setOpen(!open)}
+        className="relative rounded-sm border border-primary/50 p-1.5 text-primary hover:bg-primary hover:text-primary-foreground"
+      >
+        <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true">
+          <path strokeLinecap="round" strokeLinejoin="round" d="M15 17h5l-1.4-1.4A2 2 0 0 1 18 14.2V11a6 6 0 1 0-12 0v3.2a2 2 0 0 1-.6 1.4L4 17h5m6 0v1a3 3 0 1 1-6 0v-1m6 0H9" />
+        </svg>
+        {unread > 0 && (
+          <span className="absolute -right-1.5 -top-1.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-destructive px-1 text-[10px] font-bold leading-none text-destructive-foreground">
+            {badge}
+          </span>
+        )}
+      </button>
+
+      {open && (
+        <div className="absolute right-0 top-full z-50 mt-2 w-[calc(100vw-2rem)] max-w-sm border border-border bg-background shadow-lg sm:w-96">
+          <div className="flex items-center justify-between border-b border-border px-4 py-3">
+            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-primary">Notifications</p>
+            <div className="flex gap-3">
+              {unread > 0 && (
+                <button type="button" onClick={() => markAllNotificationsRead(user.id)} className="text-xs text-primary hover:underline">
+                  Mark all as read
+                </button>
+              )}
+              {mine.length > 0 && (
+                <button type="button" onClick={() => clearNotifications(user.id)} className="text-xs text-destructive hover:underline">
+                  Clear all
+                </button>
+              )}
+            </div>
+          </div>
+          {mine.length === 0 ? (
+            <p className="px-4 py-8 text-center text-sm text-muted-foreground">No notifications yet.</p>
+          ) : (
+            <ul className="max-h-96 overflow-y-auto">
+              {mine.map((n) => (
+                <li key={n.id} className={`border-b border-border/50 last:border-b-0 ${n.read ? "" : "bg-primary/5"}`}>
+                  <div className="flex items-start gap-2 px-4 py-3">
+                    <button type="button" onClick={() => openOne(n.id, n.target)} className="min-w-0 flex-1 text-left">
+                      <span className="flex items-center gap-2">
+                        {!n.read && <span className="h-2 w-2 shrink-0 rounded-full bg-primary" aria-label="Unread" />}
+                        <span className={`truncate text-sm ${n.read ? "text-foreground/80" : "font-semibold text-foreground"}`}>{n.title}</span>
+                      </span>
+                      <span className="mt-1 block text-sm text-muted-foreground">{n.body}</span>
+                      <span className="mt-1 block text-xs text-muted-foreground">{n.date}</span>
+                    </button>
+                    <button
+                      type="button"
+                      aria-label={`Delete notification: ${n.title}`}
+                      title="Delete"
+                      onClick={() => deleteNotification(n.id)}
+                      className="shrink-0 rounded-sm px-1.5 py-0.5 text-lg leading-none text-muted-foreground hover:text-destructive"
+                    >
+                      ×
+                    </button>
+                  </div>
+                </li>
+              ))}
+            </ul>
+          )}
+        </div>
+      )}
+    </div>
+  );
+}
