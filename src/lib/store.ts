@@ -7,7 +7,8 @@ export interface User { id: string; name: string; email: string; password: strin
 export interface PlanItem { id: string; courseId: string; day: string; time: string; note: string }
 export interface Attendance { id: string; studentId: string; courseId: string; date: string; status: "Present" | "Absent" }
 export interface Announcement { id: string; title: string; body: string; kind: "graduation" | "general"; date: string; author: string }
-export interface AppNotification { id: string; userId: string; title: string; body: string; date: string; createdAt: number; read: boolean; target?: "dashboard" | "announcements" }
+export type NotificationKind = "welcome-student" | "welcome-teacher" | "welcome-admin" | "welcome-registered" | "new-registration" | "announcement" | "graduation";
+export interface AppNotification { id: string; userId: string; title: string; body: string; date: string; createdAt: number; read: boolean; target?: "dashboard" | "announcements"; kind?: NotificationKind; params?: Record<string, string> }
 export interface Data { courses: Course[]; teachers: Teacher[]; users: User[]; plans: PlanItem[]; attendance: Attendance[]; announcements: Announcement[]; notifications: AppNotification[]; currentUserId: string | null }
 
 export const NO_GRADUATES = "No graduates yet — our first graduation announcements will appear here.";
@@ -47,10 +48,10 @@ export const seed: Data = {
   // One welcome notification per demo user, so the bell is not empty on first sign-in.
   // The admin also sees the demo student's registration, as they would for a real one.
   notifications: [
-    { id: "n-welcome-student", userId: "u-student", title: "Welcome to Biiftu", body: "Welcome to our first round. Classes have started — check your schedule.", date: today, createdAt: 1765228802000, read: false, target: "announcements" },
-    { id: "n-welcome-teacher", userId: "u-teacher", title: "Welcome to Biiftu", body: "Welcome to our first round. Your classes are ready in your dashboard.", date: today, createdAt: 1765228802000, read: false, target: "announcements" },
-    { id: "n-welcome-admin", userId: "u-admin", title: "Welcome to Biiftu", body: "Welcome to our first round. Classes have started.", date: today, createdAt: 1765228802000, read: false, target: "announcements" },
-    { id: "n-reg-demo", userId: "u-admin", title: "New registration", body: "Demo Student registered for Keyboard.", date: today, createdAt: 1765228801000, read: false, target: "dashboard" },
+    { id: "n-welcome-student", kind: "welcome-student", userId: "u-student", title: "Welcome to Biiftu", body: "Welcome to our first round. Classes have started — check your schedule.", date: today, createdAt: 1765228802000, read: false, target: "announcements" },
+    { id: "n-welcome-teacher", kind: "welcome-teacher", userId: "u-teacher", title: "Welcome to Biiftu", body: "Welcome to our first round. Your classes are ready in your dashboard.", date: today, createdAt: 1765228802000, read: false, target: "announcements" },
+    { id: "n-welcome-admin", kind: "welcome-admin", userId: "u-admin", title: "Welcome to Biiftu", body: "Welcome to our first round. Classes have started.", date: today, createdAt: 1765228802000, read: false, target: "announcements" },
+    { id: "n-reg-demo", kind: "new-registration", params: { name: "Demo Student", courseId: "keyboard" }, userId: "u-admin", title: "New registration", body: "Demo Student registered for Keyboard.", date: today, createdAt: 1765228801000, read: false, target: "dashboard" },
   ],
   currentUserId: null,
 };
@@ -109,20 +110,20 @@ export function registerStudent(input: { name: string; email: string; password: 
   load();
   const name = input.name.trim();
   const email = input.email.trim();
-  if (!name) return { ok: false, error: "Please enter your full name." };
-  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return { ok: false, error: "Please enter a valid email address." };
-  if (input.password.length < 6) return { ok: false, error: "Password must be at least 6 characters." };
-  if (state.users.some((u) => u.email.toLowerCase() === email.toLowerCase())) return { ok: false, error: "This email is already registered. Please sign in." };
+  if (!name) return { ok: false, error: "error.name" };
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return { ok: false, error: "error.email" };
+  if (input.password.length < 6) return { ok: false, error: "error.password" };
+  if (state.users.some((u) => u.email.toLowerCase() === email.toLowerCase())) return { ok: false, error: "error.duplicateEmail" };
   const course = state.courses.find((c) => c.id === input.courseId);
-  if (!course || course.status !== "open") return { ok: false, error: "Please choose an available course." };
+  if (!course || course.status !== "open") return { ok: false, error: "error.course" };
   const user: User = { id: uid(), name, email, password: input.password, phone: input.phone.trim(), role: "student", courseId: input.courseId, registeredAt: new Date().toISOString().slice(0, 10) };
   update((d) => {
     const notifications: AppNotification[] = [
       ...d.notifications,
       // Welcome for the new student.
-      { id: uid(), userId: user.id, title: "Welcome to Biiftu", body: `Welcome, ${name}! You are registered for ${course.name}.`, date: user.registeredAt, createdAt: Date.now(), read: false, target: "announcements" },
+      { id: uid(), kind: "welcome-registered", params: { name, courseId: course.id }, userId: user.id, title: "Welcome to Biiftu", body: `Welcome, ${name}! You are registered for ${course.name}.`, date: user.registeredAt, createdAt: Date.now(), read: false, target: "announcements" },
       // Every admin hears about a new registration.
-      ...d.users.filter((u) => u.role === "admin").map((a) => ({ id: uid(), userId: a.id, title: "New registration", body: `${name} registered for ${course.name}.`, date: user.registeredAt, createdAt: Date.now(), read: false, target: "dashboard" as const })),
+      ...d.users.filter((u) => u.role === "admin").map((a) => ({ id: uid(), kind: "new-registration" as const, params: { name, courseId: course.id }, userId: a.id, title: "New registration", body: `${name} registered for ${course.name}.`, date: user.registeredAt, createdAt: Date.now(), read: false, target: "dashboard" as const })),
     ];
     return { ...d, users: [...d.users, user], notifications, currentUserId: user.id };
   });
@@ -172,6 +173,8 @@ export function postAnnouncement(input: { title: string; body: string; kind: Ann
     });
     const notifications: AppNotification[] = recipients.map((u) => ({
       id: uid(),
+      kind: input.kind === "graduation" ? "graduation" as const : "announcement" as const,
+      params: { title: input.title },
       userId: u.id,
       title: input.kind === "graduation" ? `Graduation: ${input.title}` : `New announcement: ${input.title}`,
       body: input.body.length > 90 ? `${input.body.slice(0, 90)}…` : input.body,
