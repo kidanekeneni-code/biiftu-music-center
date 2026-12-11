@@ -114,7 +114,7 @@ function RootShell({ children }: { children: ReactNode }) {
     <html lang="om" className="dark" suppressHydrationWarning>
       <head>
         <HeadContent />
-        <script dangerouslySetInnerHTML={{ __html: `try{var l=localStorage.getItem('biiftu-lang');if(l==='om'||l==='am'||l==='en')document.documentElement.lang=l;if(localStorage.getItem('biiftu-theme')==='light'){var e=document.documentElement;e.classList.remove('dark');e.classList.add('light')}}catch(e){}` }} />
+        <script dangerouslySetInnerHTML={{ __html: `try{var l=localStorage.getItem('biiftu-lang');if(l==='om'||l==='am'||l==='en')document.documentElement.lang=l;var p=localStorage.getItem('biiftu-palette');if(p==='emerald'||p==='midnight'||p==='earth'||p==='steel'||p==='gold')document.documentElement.dataset.palette=p;if(localStorage.getItem('biiftu-theme')==='light'){var e=document.documentElement;e.classList.remove('dark');e.classList.add('light')}}catch(e){}` }} />
       </head>
       <body className="font-sans antialiased">
         {children}

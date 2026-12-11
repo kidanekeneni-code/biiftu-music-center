@@ -4,6 +4,7 @@ import { PageHero, btn, btnOutline, field, meta } from "@/components/site/Layout
 import { LogoMark } from "@/components/site/Logo";
 import { AnnouncementsList } from "@/components/site/AnnouncementsList";
 import { postAnnouncement, resetDemo, uid, update, useCurrentUser, useData, type Announcement, type Teacher, type User } from "@/lib/store";
+import { usePalette } from "@/lib/palette";
 import { courseDuration, courseName, courseNameById, coursePrice, dayName, planNote, useLang, type TKey } from "@/lib/i18n";
 
 export const Route = createFileRoute("/dashboard")({
@@ -16,13 +17,15 @@ const todayStr = () => new Date().toISOString().slice(0, 10);
 function Dashboard() {
   const user = useCurrentUser();
   const { t } = useLang();
+  const { heroImage } = usePalette();
   // Not signed in? Go to Sign in — the dashboard is only for signed-in users.
   if (!user) return <Navigate to="/signin" />;
   return (
     <>
       <PageHero eyebrow={t("dash.eyebrow", { role: t(`role.${user.role}` as TKey) })} title={t("dash.welcome", { name: user.name })} />
       <div className="relative h-40 overflow-hidden border-b border-border sm:h-48">
-        <img src="/images/hero-studio.jpg" alt="" aria-hidden="true" className="h-full w-full object-cover" />
+        <img src={heroImage} onError={(e) => { if (!e.currentTarget.src.endsWith("/images/hero-studio.jpg")) e.currentTarget.src = "/images/hero-studio.jpg"; }} alt="" aria-hidden="true" className="h-full w-full object-cover" />
+        <div className="hero-tint absolute inset-0" aria-hidden="true" />
         <div className="absolute inset-0 bg-black/55" aria-hidden="true" />
         <div className="absolute inset-0 flex items-center px-4">
           <div className="mx-auto flex w-full max-w-6xl items-center gap-4">
