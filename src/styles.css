@@ -155,3 +155,298 @@ html.light {
 
 /* Amharic (Ethiopic) has no uppercase; wide tracking stretches it badly. */
 html[lang="am"] .uppercase { letter-spacing: 0.04em; }
+
+/* ---------- Colour palettes (data-palette on <html>) ----------
+   Gold is the default (:root + html.light above). Each palette below
+   redefines the same tokens, dark first, then its bright version, so
+   the bright/dark toggle keeps working inside every palette. */
+:root { --hero-tint: transparent; }
+
+html[data-palette="emerald"] {
+  --background:#060B0A; --foreground:#E9FFF3; --card:#0B1712; --card-foreground:#E9FFF3;
+  --popover:#0B1712; --popover-foreground:#E9FFF3; --primary:#2BFFF8; --primary-foreground:#04211F;
+  --secondary:#0E2A20; --secondary-foreground:#E9FFF3; --muted:#0E2019; --muted-foreground:#A8DCC2;
+  --accent:#0E2A20; --accent-foreground:#B0FCCE; --border:#2BFFF84D; --input:#2BFFF859; --ring:#2BFFF8;
+  --sidebar:#081210; --sidebar-foreground:#E9FFF3; --sidebar-primary:#2BFFF8; --sidebar-primary-foreground:#04211F;
+  --sidebar-accent:#0E2A20; --sidebar-accent-foreground:#E9FFF3; --sidebar-border:#2BFFF84D; --sidebar-ring:#2BFFF8;
+  --gradient-hero: radial-gradient(ellipse at center, #00734259 0%, #060B0A 65%); --hero-tint:#007342;
+}
+html.light[data-palette="emerald"] {
+  --background:#F2FFF7; --foreground:#06231A; --card:#FFFFFF; --card-foreground:#06231A;
+  --popover:#FFFFFF; --popover-foreground:#06231A; --primary:#007342; --primary-foreground:#FFFFFF;
+  --secondary:#E2F5EA; --secondary-foreground:#06231A; --muted:#E2F5EA; --muted-foreground:#33584A;
+  --accent:#D8F7E6; --accent-foreground:#005C35; --border:#00734266; --input:#00734273; --ring:#007342;
+  --sidebar:#EAF9F0; --sidebar-foreground:#06231A; --sidebar-accent:#D8F7E6; --sidebar-accent-foreground:#06231A;
+  --gradient-hero: radial-gradient(ellipse at center, #B0FCCE80 0%, #F2FFF7 65%);
+}
+
+html[data-palette="midnight"] {
+  --background:#141033; --foreground:#EDEBFF; --card:#1D1850; --card-foreground:#EDEBFF;
+  --popover:#1D1850; --popover-foreground:#EDEBFF; --primary:#2AFFCC; --primary-foreground:#06231B;
+  --secondary:#241E63; --secondary-foreground:#EDEBFF; --muted:#211B57; --muted-foreground:#BDB6EA;
+  --accent:#2A2370; --accent-foreground:#2AFFCC; --border:#7F24E766; --input:#7F24E780; --ring:#2AFFCC;
+  --sidebar:#100C2B; --sidebar-foreground:#EDEBFF; --sidebar-primary:#2AFFCC; --sidebar-primary-foreground:#06231B;
+  --sidebar-accent:#2A2370; --sidebar-accent-foreground:#EDEBFF; --sidebar-border:#7F24E766; --sidebar-ring:#2AFFCC;
+  --gradient-hero: radial-gradient(ellipse at center, #2631AD66 0%, #141033 65%); --hero-tint:#2631AD;
+}
+html.light[data-palette="midnight"] {
+  --background:#F4F3FF; --foreground:#1B1660; --card:#FFFFFF; --card-foreground:#1B1660;
+  --popover:#FFFFFF; --popover-foreground:#1B1660; --primary:#2631AD; --primary-foreground:#FFFFFF;
+  --secondary:#E7E5FF; --secondary-foreground:#1B1660; --muted:#E7E5FF; --muted-foreground:#4A4485;
+  --accent:#DDD6FF; --accent-foreground:#3B1E8F; --border:#2631AD59; --input:#2631AD66; --ring:#2631AD;
+  --sidebar:#ECEAFF; --sidebar-foreground:#1B1660; --sidebar-accent:#DDD6FF; --sidebar-accent-foreground:#1B1660;
+  --gradient-hero: radial-gradient(ellipse at center, #B9B3FF66 0%, #F4F3FF 65%);
+}
+
+html[data-palette="earth"] {
+  --background:#241610; --foreground:#F3FAFF; --card:#332016; --card-foreground:#F3FAFF;
+  --popover:#332016; --popover-foreground:#F3FAFF; --primary:#A9D8FF; --primary-foreground:#16324A;
+  --secondary:#4A3028; --secondary-foreground:#F3FAFF; --muted:#3A261D; --muted-foreground:#DEC9BB;
+  --accent:#426B8F; --accent-foreground:#F3FAFF; --border:#96706080; --input:#96706099; --ring:#A9D8FF;
+  --sidebar:#1D120C; --sidebar-foreground:#F3FAFF; --sidebar-primary:#A9D8FF; --sidebar-primary-foreground:#16324A;
+  --sidebar-accent:#4A3028; --sidebar-accent-foreground:#F3FAFF; --sidebar-border:#96706080; --sidebar-ring:#A9D8FF;
+  --gradient-hero: radial-gradient(ellipse at center, #426B8F59 0%, #241610 65%); --hero-tint:#426B8F;
+}
+html.light[data-palette="earth"] {
+  --background:#F3FAFF; --foreground:#4A3028; --card:#FFFFFF; --card-foreground:#4A3028;
+  --popover:#FFFFFF; --popover-foreground:#4A3028; --primary:#426B8F; --primary-foreground:#FFFFFF;
+  --secondary:#E8F2FC; --secondary-foreground:#4A3028; --muted:#EAF3FB; --muted-foreground:#6B554B;
+  --accent:#F0E2D8; --accent-foreground:#4A3028; --border:#96706073; --input:#9670608C; --ring:#426B8F;
+  --sidebar:#EAF3FB; --sidebar-foreground:#4A3028; --sidebar-accent:#F0E2D8; --sidebar-accent-foreground:#4A3028;
+  --gradient-hero: radial-gradient(ellipse at center, #A9D8FF66 0%, #F3FAFF 65%);
+}
+
+html[data-palette="steel"] {
+  --background:#101820; --foreground:#F0F5F7; --card:#182430; --card-foreground:#F0F5F7;
+  --popover:#182430; --popover-foreground:#F0F5F7; --primary:#B8D0DE; --primary-foreground:#101820;
+  --secondary:#24384A; --secondary-foreground:#F0F5F7; --muted:#1E2E3D; --muted-foreground:#B2C6D4;
+  --accent:#354B60; --accent-foreground:#F0F5F7; --border:#7394AC66; --input:#7394AC80; --ring:#B8D0DE;
+  --sidebar:#0C1219; --sidebar-foreground:#F0F5F7; --sidebar-primary:#B8D0DE; --sidebar-primary-foreground:#101820;
+  --sidebar-accent:#354B60; --sidebar-accent-foreground:#F0F5F7; --sidebar-border:#7394AC66; --sidebar-ring:#B8D0DE;
+  --gradient-hero: radial-gradient(ellipse at center, #354B6066 0%, #101820 65%); --hero-tint:#354B60;
+}
+html.light[data-palette="steel"] {
+  --background:#F0F5F7; --foreground:#101820; --card:#FFFFFF; --card-foreground:#101820;
+  --popover:#FFFFFF; --popover-foreground:#101820; --primary:#354B60; --primary-foreground:#FFFFFF;
+  --secondary:#E1EBF0; --secondary-foreground:#101820; --muted:#E4EEF3; --muted-foreground:#43596A;
+  --accent:#DCE8EF; --accent-foreground:#24384A; --border:#7394AC80; --input:#7394AC99; --ring:#354B60;
+  --sidebar:#E7EFF4; --sidebar-foreground:#101820; --sidebar-accent:#DCE8EF; --sidebar-accent-foreground:#101820;
+  --gradient-hero: radial-gradient(ellipse at center, #B8D0DE80 0%, #F0F5F7 65%);
+}
+
+/* Logo recoloured to the palette accent (mask of the transparent logo).
+   Gold keeps the real gold image. */
+.logo-mask {
+  display: inline-block;
+  background: linear-gradient(160deg, var(--primary), var(--accent-foreground));
+  -webkit-mask-image: url("/images/logo-transparent.png");
+  mask-image: url("/images/logo-transparent.png");
+  -webkit-mask-size: contain; mask-size: contain;
+  -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat;
+  -webkit-mask-position: center; mask-position: center;
+}
+
+/* Palette tint over hero photos in non-gold themes. */
+.hero-tint { background: var(--hero-tint); opacity: 0.35; mix-blend-mode: overlay; }
+
+/* ---------- Futuristic icon bar + motion ----------
+   One uniform glass icon button for the whole top bar (language, palette,
+   sun/moon, bell, menu): same 40x40 size, same shape, same stroke, glowing
+   accent border. Colours come from the palette tokens, so it matches all
+   5 palettes in bright and dark. Motion is transform/opacity only. */
+.icon-btn {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 2.5rem; height: 2.5rem;
+  flex: none;
+  border-radius: 0.8rem;
+  border: 1px solid color-mix(in oklch, var(--primary) 45%, transparent);
+  background: linear-gradient(145deg,
+    color-mix(in oklch, var(--primary) 14%, transparent),
+    color-mix(in oklch, var(--primary) 4%, transparent));
+  color: var(--primary);
+  box-shadow: inset 0 1px 0 color-mix(in oklch, var(--primary) 25%, transparent),
+    0 0 0 color-mix(in oklch, var(--primary) 0%, transparent);
+  backdrop-filter: blur(8px);
+  cursor: pointer;
+  transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1),
+    box-shadow 0.35s ease, border-color 0.35s ease, background 0.35s ease, color 0.35s ease;
+}
+.icon-btn svg { width: 1.25rem; height: 1.25rem; stroke-width: 1.7; transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1); }
+.icon-btn:hover, .icon-btn[aria-expanded="true"] {
+  transform: translateY(-2px) scale(1.06);
+  border-color: color-mix(in oklch, var(--primary) 85%, transparent);
+  background: linear-gradient(145deg,
+    color-mix(in oklch, var(--primary) 26%, transparent),
+    color-mix(in oklch, var(--primary) 10%, transparent));
+  box-shadow: inset 0 1px 0 color-mix(in oklch, var(--primary) 40%, transparent),
+    0 6px 22px color-mix(in oklch, var(--primary) 38%, transparent);
+}
+.icon-btn:hover svg { transform: scale(1.12) rotate(-4deg); }
+.icon-btn:active { transform: translateY(0) scale(0.93); }
+.icon-btn::after {
+  content: ""; position: absolute; inset: -1px; border-radius: inherit;
+  border: 1px solid var(--primary); opacity: 0; pointer-events: none;
+}
+.icon-btn:active::after { animation: icon-pulse 0.5s ease-out; }
+.icon-btn:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
+@keyframes icon-pulse {
+  from { opacity: 0.8; transform: scale(1); }
+  to { opacity: 0; transform: scale(1.45); }
+}
+/* Language chip: same 40x40 box, globe over the short code. */
+.icon-btn .lang-code { font-size: 0.5rem; font-weight: 700; letter-spacing: 0.14em; line-height: 1; margin-top: 1px; }
+.icon-btn .lang-globe { width: 1.05rem; height: 1.05rem; }
+
+/* Hamburger that morphs into an X. */
+.burger { display: grid; gap: 5px; width: 1.25rem; }
+.burger span {
+  display: block; height: 2px; border-radius: 2px; background: currentColor;
+  transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.25s ease, width 0.3s ease;
+}
+.burger span:nth-child(2) { width: 70%; justify-self: end; }
+.icon-btn[aria-expanded="true"] .burger span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+.icon-btn[aria-expanded="true"] .burger span:nth-child(2) { opacity: 0; transform: scaleX(0); }
+.icon-btn[aria-expanded="true"] .burger span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+/* Glass dropdowns / panels pop in; their rows stagger. */
+.glass-panel {
+  border: 1px solid color-mix(in oklch, var(--primary) 35%, transparent);
+  border-radius: 1rem;
+  background: color-mix(in oklch, var(--background) 88%, transparent);
+  backdrop-filter: blur(16px);
+  box-shadow: 0 18px 50px rgb(0 0 0 / 45%),
+    0 0 24px color-mix(in oklch, var(--primary) 18%, transparent);
+  transform-origin: top right;
+  animation: panel-in 0.32s cubic-bezier(0.34, 1.4, 0.64, 1) both;
+}
+@keyframes panel-in {
+  from { opacity: 0; transform: translateY(-8px) scale(0.96); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+.stagger > * { animation: rise-in 0.4s cubic-bezier(0.22, 1, 0.36, 1) both; }
+.stagger > *:nth-child(1) { animation-delay: 0.03s; }
+.stagger > *:nth-child(2) { animation-delay: 0.08s; }
+.stagger > *:nth-child(3) { animation-delay: 0.13s; }
+.stagger > *:nth-child(4) { animation-delay: 0.18s; }
+.stagger > *:nth-child(5) { animation-delay: 0.23s; }
+.stagger > *:nth-child(6) { animation-delay: 0.28s; }
+.stagger > *:nth-child(7) { animation-delay: 0.33s; }
+.stagger > *:nth-child(8) { animation-delay: 0.38s; }
+@keyframes rise-in {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Mobile menu slides down, items stagger via --i. */
+.mobile-menu { animation: menu-in 0.38s cubic-bezier(0.22, 1, 0.36, 1) both; transform-origin: top; }
+@keyframes menu-in {
+  from { opacity: 0; transform: translateY(-14px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.menu-item { animation: rise-in 0.45s cubic-bezier(0.22, 1, 0.36, 1) both; animation-delay: calc(var(--i, 0) * 55ms); }
+
+/* Bell swings gently while there are unread notifications; badge pops. */
+.bell-unread svg { transform-origin: 50% 12%; animation: bell-swing 2.6s ease-in-out infinite; }
+@keyframes bell-swing {
+  0%, 55%, 100% { transform: rotate(0deg); }
+  62% { transform: rotate(14deg); }
+  70% { transform: rotate(-11deg); }
+  78% { transform: rotate(7deg); }
+  86% { transform: rotate(-4deg); }
+  93% { transform: rotate(2deg); }
+}
+.badge-pop { animation: badge-pop 0.45s cubic-bezier(0.34, 1.8, 0.64, 1) both; }
+@keyframes badge-pop {
+  from { transform: scale(0); }
+  to { transform: scale(1); }
+}
+
+/* Smooth colour sweep when palette or bright/dark changes (class added
+   for ~0.65s by palette.ts / ThemeToggle), with a soft logo glow pulse. */
+html.palette-anim *, html.palette-anim *::before, html.palette-anim *::after {
+  transition-property: background-color, border-color, color, fill, stroke, box-shadow !important;
+  transition-duration: 0.55s !important;
+  transition-timing-function: ease !important;
+}
+html.palette-anim .logo-pulse { animation: logo-pulse 0.65s ease both; }
+@keyframes logo-pulse {
+  0% { filter: drop-shadow(0 0 0 transparent); transform: scale(1); }
+  45% { filter: drop-shadow(0 0 22px color-mix(in oklch, var(--primary) 75%, transparent)); transform: scale(1.05); }
+  100% { filter: drop-shadow(0 0 0 transparent); transform: scale(1); }
+}
+
+/* Hero: slow animated aurora glow + light sweep behind the logo,
+   logo gently floats and breathes. Text stays on top and readable. */
+.hero-aurora {
+  position: absolute; inset: -20%;
+  background:
+    radial-gradient(38% 32% at 30% 38%, color-mix(in oklch, var(--primary) 34%, transparent), transparent 70%),
+    radial-gradient(34% 30% at 72% 30%, color-mix(in oklch, var(--accent-foreground) 30%, transparent), transparent 70%),
+    radial-gradient(46% 36% at 55% 72%, color-mix(in oklch, var(--primary) 20%, transparent), transparent 72%);
+  filter: blur(28px);
+  animation: aurora-drift 14s ease-in-out infinite alternate;
+  pointer-events: none;
+}
+@keyframes aurora-drift {
+  from { transform: translate3d(-2.5%, -1.5%, 0) scale(1) rotate(-1.5deg); opacity: 0.75; }
+  to { transform: translate3d(2.5%, 2%, 0) scale(1.08) rotate(1.5deg); opacity: 1; }
+}
+.hero-sweep {
+  position: absolute; inset: 0; overflow: hidden; pointer-events: none;
+}
+.hero-sweep::before {
+  content: ""; position: absolute; top: -30%; bottom: -30%; width: 34%; left: -45%;
+  background: linear-gradient(100deg, transparent, color-mix(in oklch, var(--primary) 16%, transparent), transparent);
+  transform: skewX(-18deg);
+  animation: light-sweep 7s ease-in-out infinite;
+}
+@keyframes light-sweep {
+  0%, 55% { left: -45%; }
+  85%, 100% { left: 115%; }
+}
+.logo-float { animation: logo-float 6s ease-in-out infinite; will-change: transform, filter; }
+@keyframes logo-float {
+  0%, 100% { transform: translateY(0); filter: drop-shadow(0 0 14px color-mix(in oklch, var(--primary) 35%, transparent)); }
+  50% { transform: translateY(-10px); filter: drop-shadow(0 0 34px color-mix(in oklch, var(--primary) 60%, transparent)); }
+}
+.hero-rise { animation: rise-in 0.9s cubic-bezier(0.22, 1, 0.36, 1) both; }
+
+/* Scroll reveal (IntersectionObserver adds .is-visible). */
+[data-reveal] {
+  opacity: 0; transform: translateY(28px);
+  transition: opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1), transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+[data-reveal].is-visible { opacity: 1; transform: translateY(0); }
+
+/* Course cards lift with a glowing border on hover; photo zooms softly. */
+.course-card { position: relative; transition: opacity 0.8s ease, transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.4s ease; transition-delay: var(--reveal-delay, 0ms), var(--reveal-delay, 0ms), 0ms; }
+.course-card.is-visible:hover { transition-delay: 0ms; }
+.course-card:hover {
+  transform: translateY(-7px); z-index: 2;
+  box-shadow: 0 18px 44px rgb(0 0 0 / 40%), 0 0 0 1px color-mix(in oklch, var(--primary) 65%, transparent),
+    0 0 28px color-mix(in oklch, var(--primary) 30%, transparent);
+}
+.course-card img { transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1); }
+.course-card:hover img { transform: scale(1.06); }
+.course-card .course-icon { transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1), filter 0.4s ease; }
+.course-card:hover .course-icon { transform: translateY(-3px) scale(1.12); filter: drop-shadow(0 0 10px color-mix(in oklch, var(--primary) 70%, transparent)); }
+
+/* Header gains a soft accent hairline glow. */
+.site-header { box-shadow: 0 1px 0 color-mix(in oklch, var(--primary) 28%, transparent), 0 10px 34px rgb(0 0 0 / 28%); }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  [data-reveal] { opacity: 1; transform: none; }
+  .hero-aurora, .hero-sweep::before, .logo-float, .bell-unread svg { animation: none !important; }
+}
+
+/* .icon-btn sets display:grid, which would beat Tailwind's lg:hidden —
+   keep the hamburger mobile-only. */
+@media (min-width: 1024px) { .icon-btn[data-icon-btn="menu"] { display: none; } }
