@@ -1,9 +1,11 @@
 import { useEffect, useState } from "react";
+import { useLang } from "@/lib/i18n";
 
 export const THEME_KEY = "biiftu-theme";
 
 export function ThemeToggle() {
   const [light, setLight] = useState(false);
+  const { t } = useLang();
   useEffect(() => { setLight(document.documentElement.classList.contains("light")); }, []);
   const toggle = () => {
     const next = !light;
@@ -14,7 +16,7 @@ export function ThemeToggle() {
     try { localStorage.setItem(THEME_KEY, next ? "light" : "dark"); } catch { /* ignore */ }
   };
   return (
-    <button type="button" onClick={toggle} aria-label={light ? "Switch to dark mode" : "Switch to bright mode"} title={light ? "Dark mode" : "Bright mode"} className="rounded-sm border border-primary/50 p-1.5 text-primary hover:bg-primary hover:text-primary-foreground">
+    <button type="button" onClick={toggle} aria-label={light ? t("theme.toDark") : t("theme.toBright")} title={light ? t("theme.dark") : t("theme.bright")} className="rounded-sm border border-primary/50 p-1.5 text-primary hover:bg-primary hover:text-primary-foreground">
       {light ? (
         <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z" /></svg>
       ) : (

@@ -9,6 +9,7 @@ import {
   useCurrentUser,
   useData,
 } from "@/lib/store";
+import { notificationText, useLang } from "@/lib/i18n";
 
 /**
  * Notification bell. It only renders for a signed-in user — signed-out visitors
@@ -21,6 +22,7 @@ export function NotificationBell() {
   const user = useCurrentUser();
   const data = useData();
   const nav = useNavigate();
+  const { lang, t } = useLang();
   const [open, setOpen] = useState(false);
   const boxRef = useRef<HTMLDivElement>(null);
 
@@ -59,8 +61,8 @@ export function NotificationBell() {
     <div ref={boxRef} className="relative">
       <button
         type="button"
-        aria-label="Notifications"
-        title="Notifications"
+        aria-label={t("bell.title")}
+        title={t("bell.title")}
         aria-expanded={open}
         onClick={() => setOpen(!open)}
         className="relative rounded-sm border border-primary/50 p-1.5 text-primary hover:bg-primary hover:text-primary-foreground"
@@ -78,39 +80,39 @@ export function NotificationBell() {
       {open && (
         <div className="absolute right-0 top-full z-50 mt-2 w-[calc(100vw-2rem)] max-w-sm border border-border bg-background shadow-lg sm:w-96">
           <div className="flex items-center justify-between border-b border-border px-4 py-3">
-            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-primary">Notifications</p>
+            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-primary">{t("bell.title")}</p>
             <div className="flex gap-3">
               {unread > 0 && (
                 <button type="button" onClick={() => markAllNotificationsRead(user.id)} className="text-xs text-primary hover:underline">
-                  Mark all as read
+                  {t("bell.markAllRead")}
                 </button>
               )}
               {mine.length > 0 && (
                 <button type="button" onClick={() => clearNotifications(user.id)} className="text-xs text-destructive hover:underline">
-                  Clear all
+                  {t("bell.clearAll")}
                 </button>
               )}
             </div>
           </div>
           {mine.length === 0 ? (
-            <p className="px-4 py-8 text-center text-sm text-muted-foreground">No notifications yet.</p>
+            <p className="px-4 py-8 text-center text-sm text-muted-foreground">{t("bell.empty")}</p>
           ) : (
             <ul className="max-h-96 overflow-y-auto">
-              {mine.map((n) => (
+              {mine.map((n) => { const text = notificationText(n, data.courses, lang); return (
                 <li key={n.id} className={`border-b border-border/50 last:border-b-0 ${n.read ? "" : "bg-primary/5"}`}>
                   <div className="flex items-start gap-2 px-4 py-3">
                     <button type="button" onClick={() => openOne(n.id, n.target)} className="min-w-0 flex-1 text-left">
                       <span className="flex items-center gap-2">
-                        {!n.read && <span className="h-2 w-2 shrink-0 rounded-full bg-primary" aria-label="Unread" />}
-                        <span className={`truncate text-sm ${n.read ? "text-foreground/80" : "font-semibold text-foreground"}`}>{n.title}</span>
+                        {!n.read && <span className="h-2 w-2 shrink-0 rounded-full bg-primary" aria-label={t("bell.unread")} />}
+                        <span className={`truncate text-sm ${n.read ? "text-foreground/80" : "font-semibold text-foreground"}`}>{text.title}</span>
                       </span>
-                      <span className="mt-1 block text-sm text-muted-foreground">{n.body}</span>
+                      <span className="mt-1 block text-sm text-muted-foreground">{text.body}</span>
                       <span className="mt-1 block text-xs text-muted-foreground">{n.date}</span>
                     </button>
                     <button
                       type="button"
-                      aria-label={`Delete notification: ${n.title}`}
-                      title="Delete"
+                      aria-label={t("bell.deleteOne", { title: text.title })}
+                      title={t("bell.delete")}
                       onClick={() => deleteNotification(n.id)}
                       className="shrink-0 rounded-sm px-1.5 py-0.5 text-lg leading-none text-muted-foreground hover:text-destructive"
                     >
@@ -118,7 +120,7 @@ export function NotificationBell() {
                     </button>
                   </div>
                 </li>
-              ))}
+              ); })}
             </ul>
           )}
         </div>

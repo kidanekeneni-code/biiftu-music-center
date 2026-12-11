@@ -1,50 +1,54 @@
 import { Link } from "@tanstack/react-router";
 import { useState, type ReactNode } from "react";
 import { LogoMark } from "./Logo";
+import { LanguageSwitcher } from "./LanguageSwitcher";
 import { NotificationBell } from "./NotificationBell";
 import { ThemeToggle } from "./ThemeToggle";
 import { signOut, useCurrentUser } from "@/lib/store";
+import { useLang, type TKey } from "@/lib/i18n";
 
-const nav = [
-  { hash: "top", label: "Home" },
-  { hash: "about", label: "About" },
-  { hash: "courses", label: "Courses" },
-  { hash: "announcements", label: "Announcements" },
-  { hash: "contact", label: "Contact" },
-] as const;
+const nav: { hash: string; labelKey: TKey }[] = [
+  { hash: "top", labelKey: "nav.home" },
+  { hash: "about", labelKey: "nav.about" },
+  { hash: "courses", labelKey: "nav.courses" },
+  { hash: "announcements", labelKey: "nav.announcements" },
+  { hash: "contact", labelKey: "nav.contact" },
+];
 
 export function SiteHeader() {
   const [open, setOpen] = useState(false);
   const user = useCurrentUser();
+  const { t } = useLang();
   return (
     <header className="sticky top-0 z-40 border-b border-border bg-background/95 backdrop-blur">
       <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3">
         <Link to="/" className="flex min-w-0 items-center gap-2">
           <LogoMark className="h-10 w-10 shrink-0" />
-          <span className="truncate font-display text-lg font-semibold tracking-widest text-primary">BIIFTU</span>
+          <span className="hidden truncate font-display text-lg font-semibold tracking-widest text-primary min-[420px]:block lg:hidden min-[1400px]:block">BIIFTU</span>
         </Link>
-        <nav className="hidden items-center gap-6 lg:flex">
+        <nav className="hidden items-center gap-4 lg:flex xl:gap-6">
           {nav.map((n) => (
-            <Link key={n.hash} to="/" hash={n.hash} className="text-xs uppercase tracking-[0.2em] text-foreground/80 hover:text-primary">
-              {n.label}
+            <Link key={n.hash} to="/" hash={n.hash} className="whitespace-nowrap text-xs uppercase tracking-[0.12em] text-foreground/80 hover:text-primary xl:tracking-[0.2em]">
+              {t(n.labelKey)}
             </Link>
           ))}
         </nav>
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-1.5 sm:gap-2">
+          <LanguageSwitcher />
           <ThemeToggle />
           {user ? (
             <>
               <NotificationBell />
-              <Link to="/dashboard" className="rounded-sm border border-primary px-3 py-1.5 text-xs uppercase tracking-widest text-primary hover:bg-primary hover:text-primary-foreground">Dashboard</Link>
-              <button onClick={signOut} className="hidden text-xs uppercase tracking-widest text-muted-foreground hover:text-primary sm:block">Sign out</button>
+              <Link to="/dashboard" className="rounded-sm border border-primary px-3 py-1.5 text-xs uppercase tracking-widest text-primary hover:bg-primary hover:text-primary-foreground">{t("nav.dashboard")}</Link>
+              <button onClick={signOut} className="hidden text-xs uppercase tracking-widest text-muted-foreground hover:text-primary sm:block">{t("nav.signOut")}</button>
             </>
           ) : (
             <>
-              <Link to="/register" search={{}} className="rounded-sm bg-primary px-3 py-1.5 text-xs uppercase tracking-widest text-primary-foreground hover:bg-primary/85">Register</Link>
-              <Link to="/signin" className="rounded-sm border border-primary px-3 py-1.5 text-xs uppercase tracking-widest text-primary hover:bg-primary hover:text-primary-foreground">Sign in</Link>
+              <Link to="/register" search={{}} className="rounded-sm bg-primary px-3 py-1.5 text-xs uppercase tracking-widest text-primary-foreground hover:bg-primary/85">{t("nav.register")}</Link>
+              <Link to="/signin" className="rounded-sm border border-primary px-3 py-1.5 text-xs uppercase tracking-widest text-primary hover:bg-primary hover:text-primary-foreground">{t("nav.signIn")}</Link>
             </>
           )}
-          <button aria-label="Menu" onClick={() => setOpen(!open)} className="p-2 text-primary lg:hidden">
+          <button aria-label={t("nav.menu")} onClick={() => setOpen(!open)} className="p-2 text-primary lg:hidden">
             <svg viewBox="0 0 24 24" className="h-6 w-6" fill="none" stroke="currentColor" strokeWidth="1.5"><path d="M3 6h18M3 12h18M3 18h18" /></svg>
           </button>
         </div>
@@ -52,9 +56,9 @@ export function SiteHeader() {
       {open && (
         <nav className="border-t border-border px-4 py-3 lg:hidden">
           {nav.map((n) => (
-            <Link key={n.hash} to="/" hash={n.hash} onClick={() => setOpen(false)} className="block py-2 text-sm uppercase tracking-[0.2em] text-foreground/90 hover:text-primary">{n.label}</Link>
+            <Link key={n.hash} to="/" hash={n.hash} onClick={() => setOpen(false)} className="block py-2 text-sm uppercase tracking-[0.2em] text-foreground/90 hover:text-primary">{t(n.labelKey)}</Link>
           ))}
-          {user && <button onClick={() => { signOut(); setOpen(false); }} className="block py-2 text-sm uppercase tracking-[0.2em] text-muted-foreground">Sign out</button>}
+          {user && <button onClick={() => { signOut(); setOpen(false); }} className="block py-2 text-sm uppercase tracking-[0.2em] text-muted-foreground">{t("nav.signOut")}</button>}
         </nav>
       )}
     </header>
@@ -62,6 +66,7 @@ export function SiteHeader() {
 }
 
 export function SiteFooter() {
+  const { t } = useLang();
   return (
     <footer className="border-t border-border bg-background">
       <div className="mx-auto grid max-w-6xl items-start gap-8 px-4 py-12 sm:grid-cols-3 sm:gap-0 sm:divide-x sm:divide-border">
@@ -69,23 +74,23 @@ export function SiteFooter() {
           <LogoMark className="h-14 w-14 shrink-0" />
           <div>
             <p className="font-display text-xl tracking-widest text-primary">BIIFTU MUSIC CENTER</p>
-            <p className="mt-1 text-sm text-muted-foreground">Music and training centre</p>
-            <p className="mt-1 text-sm text-muted-foreground">Learn, practise and make quality sound.</p>
+            <p className="mt-1 text-sm text-muted-foreground">{t("footer.centre")}</p>
+            <p className="mt-1 text-sm text-muted-foreground">{t("footer.tagline")}</p>
           </div>
         </div>
         <div className="text-sm text-muted-foreground sm:px-8">
-          <p className="mb-2 text-xs uppercase tracking-[0.2em] text-primary">Visit us</p>
-          <p>Dembi Dollo, Oromia, Ethiopia</p>
-          <p className="mt-1">Open Monday – Saturday</p>
+          <p className="mb-2 text-xs uppercase tracking-[0.2em] text-primary">{t("footer.visitUs")}</p>
+          <p>{t("location")}</p>
+          <p className="mt-1">{t("footer.openHours")}</p>
         </div>
         <div className="flex flex-col gap-1 text-sm sm:pl-8">
-          <p className="mb-1 text-xs uppercase tracking-[0.2em] text-primary">Pages</p>
-          {nav.map((n) => <Link key={n.hash} to="/" hash={n.hash} className="text-muted-foreground hover:text-primary">{n.label}</Link>)}
-          <Link to="/register" search={{}} className="text-muted-foreground hover:text-primary">Register</Link>
-          <Link to="/signin" className="text-muted-foreground hover:text-primary">Sign in</Link>
+          <p className="mb-1 text-xs uppercase tracking-[0.2em] text-primary">{t("footer.pages")}</p>
+          {nav.map((n) => <Link key={n.hash} to="/" hash={n.hash} className="text-muted-foreground hover:text-primary">{t(n.labelKey)}</Link>)}
+          <Link to="/register" search={{}} className="text-muted-foreground hover:text-primary">{t("nav.register")}</Link>
+          <Link to="/signin" className="text-muted-foreground hover:text-primary">{t("nav.signIn")}</Link>
         </div>
       </div>
-      <p className="border-t border-border py-4 text-center text-xs text-muted-foreground">© 2026 Biiftu Music Center. All rights reserved.</p>
+      <p className="border-t border-border py-4 text-center text-xs text-muted-foreground">{t("footer.rights")}</p>
     </footer>
   );
 }
