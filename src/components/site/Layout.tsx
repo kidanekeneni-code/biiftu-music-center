@@ -39,26 +39,38 @@ export function SiteHeader() {
           {user ? (
             <>
               <NotificationBell />
-              <Link to="/dashboard" className="rounded-sm border border-primary px-3 py-1.5 text-xs uppercase tracking-widest text-primary hover:bg-primary hover:text-primary-foreground">{t("nav.dashboard")}</Link>
-              <button onClick={signOut} className="hidden text-xs uppercase tracking-widest text-muted-foreground hover:text-primary sm:block">{t("nav.signOut")}</button>
+              <Link to="/dashboard" className="hidden rounded-sm border border-primary px-3 py-1.5 text-xs uppercase tracking-widest text-primary hover:bg-primary hover:text-primary-foreground lg:block">{t("nav.dashboard")}</Link>
+              <button onClick={signOut} className="hidden text-xs uppercase tracking-widest text-muted-foreground hover:text-primary lg:block">{t("nav.signOut")}</button>
             </>
           ) : (
             <>
-              <Link to="/register" search={{}} className="rounded-sm bg-primary px-3 py-1.5 text-xs uppercase tracking-widest text-primary-foreground hover:bg-primary/85">{t("nav.register")}</Link>
-              <Link to="/signin" className="rounded-sm border border-primary px-3 py-1.5 text-xs uppercase tracking-widest text-primary hover:bg-primary hover:text-primary-foreground">{t("nav.signIn")}</Link>
+              <Link to="/register" search={{}} className="hidden rounded-sm bg-primary px-3 py-1.5 text-xs uppercase tracking-widest text-primary-foreground hover:bg-primary/85 lg:block">{t("nav.register")}</Link>
+              <Link to="/signin" className="hidden rounded-sm border border-primary px-3 py-1.5 text-xs uppercase tracking-widest text-primary hover:bg-primary hover:text-primary-foreground lg:block">{t("nav.signIn")}</Link>
             </>
           )}
-          <button aria-label={t("nav.menu")} onClick={() => setOpen(!open)} className="p-2 text-primary lg:hidden">
+          <button aria-label={t("nav.menu")} aria-expanded={open} onClick={() => setOpen(!open)} className="p-2 text-primary lg:hidden">
             <svg viewBox="0 0 24 24" className="h-6 w-6" fill="none" stroke="currentColor" strokeWidth="1.5"><path d="M3 6h18M3 12h18M3 18h18" /></svg>
           </button>
         </div>
       </div>
       {open && (
-        <nav className="border-t border-border px-4 py-3 lg:hidden">
+        <nav className="border-t border-border px-4 py-4 lg:hidden">
+          <div className="mb-3 grid grid-cols-2 gap-2 border-b border-border pb-4">
+            {user ? (
+              <>
+                <Link to="/dashboard" onClick={() => setOpen(false)} className="rounded-sm bg-primary px-3 py-2.5 text-center text-xs font-semibold uppercase tracking-widest text-primary-foreground hover:bg-primary/85">{t("nav.dashboard")}</Link>
+                <button onClick={() => { signOut(); setOpen(false); }} className="rounded-sm border border-primary px-3 py-2.5 text-center text-xs font-semibold uppercase tracking-widest text-primary hover:bg-primary hover:text-primary-foreground">{t("nav.signOut")}</button>
+              </>
+            ) : (
+              <>
+                <Link to="/register" search={{}} onClick={() => setOpen(false)} className="rounded-sm bg-primary px-3 py-2.5 text-center text-xs font-semibold uppercase tracking-widest text-primary-foreground hover:bg-primary/85">{t("nav.register")}</Link>
+                <Link to="/signin" onClick={() => setOpen(false)} className="rounded-sm border border-primary px-3 py-2.5 text-center text-xs font-semibold uppercase tracking-widest text-primary hover:bg-primary hover:text-primary-foreground">{t("nav.signIn")}</Link>
+              </>
+            )}
+          </div>
           {nav.map((n) => (
-            <Link key={n.hash} to="/" hash={n.hash} onClick={() => setOpen(false)} className="block py-2 text-sm uppercase tracking-[0.2em] text-foreground/90 hover:text-primary">{t(n.labelKey)}</Link>
+            <Link key={n.hash} to="/" hash={n.hash} onClick={() => setOpen(false)} className="block py-2.5 text-sm uppercase tracking-[0.2em] text-foreground/90 hover:text-primary">{t(n.labelKey)}</Link>
           ))}
-          {user && <button onClick={() => { signOut(); setOpen(false); }} className="block py-2 text-sm uppercase tracking-[0.2em] text-muted-foreground">{t("nav.signOut")}</button>}
         </nav>
       )}
     </header>
