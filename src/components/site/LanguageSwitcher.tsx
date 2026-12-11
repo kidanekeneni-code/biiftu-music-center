@@ -36,24 +36,24 @@ export function LanguageSwitcher() {
         title={t("lang.label")}
         aria-expanded={open}
         onClick={() => setOpen(!open)}
-        className="flex items-center gap-1.5 rounded-sm border border-primary/50 px-2 py-1.5 text-xs font-semibold uppercase tracking-widest text-primary hover:bg-primary hover:text-primary-foreground"
+        className="icon-btn" data-icon-btn="language"
       >
-        <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true">
+        <svg viewBox="0 0 24 24" className="lang-globe" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" aria-hidden="true">
           <circle cx="12" cy="12" r="9" />
           <path d="M3 12h18M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18" />
         </svg>
-        <span>{current.short}</span>
+        <span className="lang-code">{current.short}</span>
       </button>
 
       {open && (
-        <div className="absolute right-0 top-full z-50 mt-2 w-48 border border-border bg-background shadow-lg">
+        <div className="glass-panel stagger absolute right-0 top-full z-50 mt-2.5 w-48 overflow-hidden p-1.5">
           {LANGUAGES.map((l) => (
             <button
               key={l.code}
               type="button"
               aria-pressed={lang === l.code}
               onClick={() => { setLang(l.code); setOpen(false); }}
-              className={`flex w-full items-center justify-between px-4 py-2.5 text-left text-sm hover:bg-primary/10 ${lang === l.code ? "font-semibold text-primary" : "text-foreground/90"}`}
+              className={`flex w-full items-center justify-between rounded-lg px-3.5 py-2.5 text-left text-sm transition-colors hover:bg-primary/10 ${lang === l.code ? "bg-primary/10 font-semibold text-primary" : "text-foreground/90"}`}
             >
               <span>{l.label}</span>
               {lang === l.code && <span aria-hidden="true">✓</span>}

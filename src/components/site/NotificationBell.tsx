@@ -65,20 +65,20 @@ export function NotificationBell() {
         title={t("bell.title")}
         aria-expanded={open}
         onClick={() => setOpen(!open)}
-        className="relative rounded-sm border border-primary/50 p-1.5 text-primary hover:bg-primary hover:text-primary-foreground"
+        className={`icon-btn ${unread > 0 ? "bell-unread" : ""}`} data-icon-btn="bell"
       >
-        <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" aria-hidden="true">
           <path strokeLinecap="round" strokeLinejoin="round" d="M15 17h5l-1.4-1.4A2 2 0 0 1 18 14.2V11a6 6 0 1 0-12 0v3.2a2 2 0 0 1-.6 1.4L4 17h5m6 0v1a3 3 0 1 1-6 0v-1m6 0H9" />
         </svg>
         {unread > 0 && (
-          <span className="absolute -right-1.5 -top-1.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-destructive px-1 text-[10px] font-bold leading-none text-destructive-foreground">
+          <span key={unread} className="badge-pop absolute -right-1.5 -top-1.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-destructive px-1 text-[10px] font-bold leading-none text-destructive-foreground shadow-[0_0_10px_color-mix(in_oklch,var(--destructive)_70%,transparent)]">
             {badge}
           </span>
         )}
       </button>
 
       {open && (
-        <div className="absolute right-0 top-full z-50 mt-2 w-[calc(100vw-2rem)] max-w-sm border border-border bg-background shadow-lg sm:w-96">
+        <div className="glass-panel absolute right-0 top-full z-50 mt-2.5 w-[calc(100vw-2rem)] max-w-sm overflow-hidden sm:w-96">
           <div className="flex items-center justify-between border-b border-border px-4 py-3">
             <p className="text-xs font-semibold uppercase tracking-[0.2em] text-primary">{t("bell.title")}</p>
             <div className="flex gap-3">
@@ -97,7 +97,7 @@ export function NotificationBell() {
           {mine.length === 0 ? (
             <p className="px-4 py-8 text-center text-sm text-muted-foreground">{t("bell.empty")}</p>
           ) : (
-            <ul className="max-h-96 overflow-y-auto">
+            <ul className="stagger max-h-96 overflow-y-auto">
               {mine.map((n) => { const text = notificationText(n, data.courses, lang); return (
                 <li key={n.id} className={`border-b border-border/50 last:border-b-0 ${n.read ? "" : "bg-primary/5"}`}>
                   <div className="flex items-start gap-2 px-4 py-3">
