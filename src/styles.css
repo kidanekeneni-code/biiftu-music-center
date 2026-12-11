@@ -152,3 +152,6 @@ html.light {
 @utility bg-hero {
   background-image: var(--gradient-hero);
 }
+
+/* Amharic (Ethiopic) has no uppercase; wide tracking stretches it badly. */
+html[lang="am"] .uppercase { letter-spacing: 0.04em; }
