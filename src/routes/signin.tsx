@@ -2,6 +2,7 @@ import { createFileRoute, Link, Navigate, useNavigate } from "@tanstack/react-ro
 import { useState } from "react";
 import { PageHero, btn, field, meta } from "@/components/site/Layout";
 import { signIn, useCurrentUser } from "@/lib/store";
+import { useLang } from "@/lib/i18n";
 
 export const Route = createFileRoute("/signin")({
   head: () => meta("Sign in — Biiftu Music Center", "Sign in as a student, teacher or admin."),
@@ -11,6 +12,7 @@ export const Route = createFileRoute("/signin")({
 function SignIn() {
   const nav = useNavigate();
   const currentUser = useCurrentUser();
+  const { t } = useLang();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
@@ -18,18 +20,18 @@ function SignIn() {
   if (currentUser) return <Navigate to="/dashboard" />;
   const go = (e: string, p: string) => {
     if (signIn(e, p)) void nav({ to: "/dashboard" });
-    else setError("Wrong email or password.");
+    else setError(t("signin.wrong"));
   };
   return (
     <>
-      <PageHero eyebrow="Welcome back" title="Sign in" />
+      <PageHero eyebrow={t("signin.eyebrow")} title={t("signin.title")} />
       <section className="mx-auto max-w-lg px-4 py-16">
         <form className="space-y-3 border border-border p-6" onSubmit={(e) => { e.preventDefault(); go(email, password); }}>
-          <label className="block text-xs uppercase tracking-widest text-primary">Email<input type="email" required className={`${field} mt-1`} value={email} onChange={(e) => setEmail(e.target.value)} /></label>
-          <label className="block text-xs uppercase tracking-widest text-primary">Password<input type="password" required className={`${field} mt-1`} value={password} onChange={(e) => setPassword(e.target.value)} /></label>
+          <label className="block text-xs uppercase tracking-widest text-primary">{t("form.email")}<input type="email" required className={`${field} mt-1`} value={email} onChange={(e) => setEmail(e.target.value)} /></label>
+          <label className="block text-xs uppercase tracking-widest text-primary">{t("form.password")}<input type="password" required className={`${field} mt-1`} value={password} onChange={(e) => setPassword(e.target.value)} /></label>
           {error && <p className="text-sm text-destructive">{error}</p>}
-          <button className={btn}>Sign in</button>
-          <p className="text-sm text-muted-foreground">New student? <Link to="/register" search={{}} className="text-primary underline">Register here</Link></p>
+          <button className={btn}>{t("nav.signIn")}</button>
+          <p className="text-sm text-muted-foreground">{t("signin.newStudent")} <Link to="/register" search={{}} className="text-primary underline">{t("signin.registerHere")}</Link></p>
         </form>
       </section>
     </>
