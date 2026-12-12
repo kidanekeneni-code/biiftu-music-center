@@ -80,7 +80,7 @@ export function NotificationBell() {
       {open && (
         <div className="glass-panel absolute right-0 top-full z-50 mt-2.5 w-[calc(100vw-2rem)] max-w-sm overflow-hidden sm:w-96">
           <div className="flex items-center justify-between border-b border-border px-4 py-3">
-            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-primary">{t("bell.title")}</p>
+            <p className="text-xs font-semibold text-primary">{t("bell.title")}</p>
             <div className="flex gap-3">
               {unread > 0 && (
                 <button type="button" onClick={() => markAllNotificationsRead(user.id)} className="text-xs text-primary hover:underline">

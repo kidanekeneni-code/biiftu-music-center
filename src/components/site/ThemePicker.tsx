@@ -19,7 +19,7 @@ export function ThemePickerList({ onPick }: { onPick?: () => void }) {
             aria-checked={active}
             data-palette-option={p.id}
             onClick={() => { setPalette(p.id); onPick?.(); }}
-            className={`flex items-center gap-3 rounded-xl border px-3 py-2 text-left text-sm transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_0_18px_color-mix(in_oklch,var(--primary)_30%,transparent)] ${active ? "border-primary bg-primary/10 text-foreground" : "border-border text-muted-foreground hover:border-primary hover:text-foreground"}`}
+            className={`flex items-center gap-3 rounded-xl border px-3 py-2 text-left text-sm transition duration-300 hover:-translate-y-0.5 hover:shadow-[0_0_18px_color-mix(in_oklch,var(--primary)_30%,transparent)] ${active ? "border-primary bg-primary/10 text-foreground" : "border-border text-muted-foreground hover:border-primary hover:text-foreground"}`}
           >
             <span className="flex shrink-0 overflow-hidden rounded-full border border-border" aria-hidden="true">
               {p.swatches.map((c) => (
@@ -65,7 +65,7 @@ export function ThemeSettingsButton() {
       </button>
       {open && (
         <div className="glass-panel absolute right-0 top-full z-50 mt-2.5 w-72 p-3">
-          <p className="mb-2 text-xs font-semibold uppercase tracking-[0.2em] text-primary">{t("palette.title")}</p>
+          <p className="mb-2 text-xs font-semibold text-primary">{t("palette.title")}</p>
           <ThemePickerList onPick={() => setOpen(false)} />
         </div>
       )}
