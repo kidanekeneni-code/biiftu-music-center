@@ -31,7 +31,7 @@ function Dashboard() {
           <div className="mx-auto flex w-full max-w-6xl items-center gap-4">
             <LogoMark className="h-16 w-16 shrink-0 sm:h-20 sm:w-20" />
             <div>
-              <p className="font-display text-2xl tracking-widest text-white">BIIFTU MUSIC CENTER</p>
+              <p className="font-display text-2xl text-white">BIIFTU MUSIC CENTER</p>
               <p className="text-sm text-white/80">{t("location")}</p>
             </div>
           </div>
@@ -52,7 +52,7 @@ function Tabs({ tabs, children }: { tabs: { id: string; label: string }[]; child
     <>
       <div role="tablist" className="mb-8 flex flex-wrap gap-2 border-b border-border pb-3">
         {tabs.map((x) => (
-          <button key={x.id} role="tab" aria-selected={t === x.id} onClick={() => setT(x.id)} className={`px-3 py-1.5 text-xs uppercase tracking-[0.2em] ${t === x.id ? "bg-primary text-primary-foreground" : "text-muted-foreground hover:text-primary"}`}>{x.label}</button>
+          <button key={x.id} role="tab" aria-selected={t === x.id} onClick={() => setT(x.id)} className={`px-3 py-1.5 text-xs ${t === x.id ? "bg-primary text-primary-foreground" : "text-muted-foreground hover:text-primary"}`}>{x.label}</button>
         ))}
       </div>
       {children(t)}
@@ -64,7 +64,7 @@ function Stat({ label, value }: { label: string; value: number | string }) {
   return (
     <div className="border border-border bg-background p-5 text-center">
       <p className="font-display text-4xl text-primary">{value}</p>
-      <p className="mt-1 text-xs uppercase tracking-widest text-muted-foreground">{label}</p>
+      <p className="mt-1 text-xs text-muted-foreground">{label}</p>
     </div>
   );
 }
@@ -78,7 +78,7 @@ function Table({ head, rows }: { head: string[]; rows: ReactNode[][] }) {
   return (
     <div className="overflow-x-auto">
       <table className="w-full text-left text-sm">
-        <thead><tr>{head.map((h) => <th key={h} className="border-b border-border px-2 py-2 text-xs uppercase tracking-widest text-primary">{h}</th>)}</tr></thead>
+        <thead><tr>{head.map((h) => <th key={h} className="border-b border-border px-2 py-2 text-xs text-primary">{h}</th>)}</tr></thead>
         <tbody>{rows.length === 0 ? <tr><td colSpan={head.length} className="px-2 py-4 text-muted-foreground">{t("dash.nothingYet")}</td></tr> : rows.map((r, i) => <tr key={i} className="border-b border-border/50">{r.map((c, j) => <td key={j} className="px-2 py-2 align-top">{c}</td>)}</tr>)}</tbody>
       </table>
     </div>
@@ -191,7 +191,7 @@ function MarkAttendance({ courseIds }: { courseIds: string[] }) {
       <Table head={[t("dash.student"), t("dash.status")]} rows={students.map((s) => {
         const v = marks[s.id] ?? existing(s.id);
         return [s.name, <div className="flex gap-2">{(["Present", "Absent"] as const).map((st) => (
-          <button key={st} onClick={() => { setMarks({ ...marks, [s.id]: st }); setSaved(false); }} className={`border px-3 py-1 text-xs uppercase tracking-widest ${v === st ? (st === "Present" ? "border-primary bg-primary text-primary-foreground" : "border-destructive bg-destructive text-destructive-foreground") : "border-border text-muted-foreground"}`}>{st === "Present" ? t("attendance.present") : t("attendance.absent")}</button>
+          <button key={st} onClick={() => { setMarks({ ...marks, [s.id]: st }); setSaved(false); }} className={`border px-3 py-1 text-xs ${v === st ? (st === "Present" ? "border-primary bg-primary text-primary-foreground" : "border-destructive bg-destructive text-destructive-foreground") : "border-border text-muted-foreground"}`}>{st === "Present" ? t("attendance.present") : t("attendance.absent")}</button>
         ))}</div>];
       })} />
       <div className="mt-4 flex items-center gap-3">
@@ -268,7 +268,7 @@ function AdminView() {
           {tab === "courses" && <Courses />}
           {tab === "planning" && <PlanEditor />}
           {tab === "announcements" && <AnnouncementEditor author="Admin" authorId={adminUser?.id} allowGraduation />}
-          <div className="mt-10 text-right"><button className="text-xs uppercase tracking-widest text-muted-foreground hover:text-destructive" onClick={() => { if (confirm(t("admin.resetConfirm"))) resetDemo(); }}>{t("admin.resetDemo")}</button></div>
+          <div className="mt-10 text-right"><button className="text-xs text-muted-foreground hover:text-destructive" onClick={() => { if (confirm(t("admin.resetConfirm"))) resetDemo(); }}>{t("admin.resetDemo")}</button></div>
         </>
       )}
     </Tabs>
@@ -315,7 +315,7 @@ function Teachers() {
           <input aria-label={t("teachers.name")} required placeholder={t("dash.name")} className={field} value={f.name} onChange={(e) => setF({ ...f, name: e.target.value })} />
           <input aria-label={t("teachers.subject")} required placeholder={t("teachers.subjectPlaceholder")} className={field} value={f.subject} onChange={(e) => setF({ ...f, subject: e.target.value })} />
           <input aria-label={t("teachers.email")} type="email" placeholder={t("teachers.emailPlaceholder")} className={field} value={f.email} onChange={(e) => setF({ ...f, email: e.target.value })} />
-          <fieldset className="text-sm"><legend className="mb-1 text-xs uppercase tracking-widest text-primary">{t("teachers.classes")}</legend>
+          <fieldset className="text-sm"><legend className="mb-1 text-xs text-primary">{t("teachers.classes")}</legend>
             {open.map((c) => (
               <label key={c.id} className="mr-3 inline-flex items-center gap-1"><input type="checkbox" checked={f.courseIds.includes(c.id)} onChange={(e) => setF({ ...f, courseIds: e.target.checked ? [...f.courseIds, c.id] : f.courseIds.filter((x) => x !== c.id) })} />{courseName(c, lang)}</label>
             ))}

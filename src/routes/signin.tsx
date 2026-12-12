@@ -27,8 +27,8 @@ function SignIn() {
       <PageHero eyebrow={t("signin.eyebrow")} title={t("signin.title")} />
       <section className="mx-auto max-w-lg px-4 py-16">
         <form className="space-y-3 border border-border p-6" onSubmit={(e) => { e.preventDefault(); go(email, password); }}>
-          <label className="block text-xs uppercase tracking-widest text-primary">{t("form.email")}<input type="email" required className={`${field} mt-1`} value={email} onChange={(e) => setEmail(e.target.value)} /></label>
-          <label className="block text-xs uppercase tracking-widest text-primary">{t("form.password")}<input type="password" required className={`${field} mt-1`} value={password} onChange={(e) => setPassword(e.target.value)} /></label>
+          <label className="block text-xs text-primary">{t("form.email")}<input type="email" required className={`${field} mt-1`} value={email} onChange={(e) => setEmail(e.target.value)} /></label>
+          <label className="block text-xs text-primary">{t("form.password")}<input type="password" required className={`${field} mt-1`} value={password} onChange={(e) => setPassword(e.target.value)} /></label>
           {error && <p className="text-sm text-destructive">{error}</p>}
           <button className={btn}>{t("nav.signIn")}</button>
           <p className="text-sm text-muted-foreground">{t("signin.newStudent")} <Link to="/register" search={{}} className="text-primary underline">{t("signin.registerHere")}</Link></p>

@@ -34,12 +34,12 @@ function Register() {
           const r = registerStudent(f);
           if (r.ok) void nav({ to: "/dashboard" }); else setError(t(r.error as TKey));
         }}>
-          <label className="block text-xs uppercase tracking-widest text-primary">{t("form.fullName")}<input required className={`${field} mt-1`} value={f.name} onChange={set("name")} /></label>
-          <label className="block text-xs uppercase tracking-widest text-primary">{t("form.email")}<input type="email" required className={`${field} mt-1`} value={f.email} onChange={set("email")} /></label>
-          <label className="block text-xs uppercase tracking-widest text-primary">{t("form.phone")}<input className={`${field} mt-1`} value={f.phone} onChange={set("phone")} /></label>
-          <label className="block text-xs uppercase tracking-widest text-primary">{t("form.password")}<input type="password" required minLength={6} className={`${field} mt-1`} value={f.password} onChange={set("password")} /></label>
+          <label className="block text-xs text-primary">{t("form.fullName")}<input required className={`${field} mt-1`} value={f.name} onChange={set("name")} /></label>
+          <label className="block text-xs text-primary">{t("form.email")}<input type="email" required className={`${field} mt-1`} value={f.email} onChange={set("email")} /></label>
+          <label className="block text-xs text-primary">{t("form.phone")}<input className={`${field} mt-1`} value={f.phone} onChange={set("phone")} /></label>
+          <label className="block text-xs text-primary">{t("form.password")}<input type="password" required minLength={6} className={`${field} mt-1`} value={f.password} onChange={set("password")} /></label>
           <p className="text-xs text-muted-foreground">{t("error.password")}</p>
-          <label className="block text-xs uppercase tracking-widest text-primary">{t("form.course")}
+          <label className="block text-xs text-primary">{t("form.course")}
             <select required className={`${field} mt-1`} value={f.courseId} onChange={set("courseId")}>
               <option value="">{t("register.chooseCourse")}</option>
               {open.map((c) => <option key={c.id} value={c.id}>{courseName(c, lang)} — {coursePrice(c, lang)}</option>)}
