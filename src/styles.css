@@ -450,3 +450,9 @@ html.palette-anim .logo-pulse { animation: logo-pulse 0.65s ease both; }
 /* .icon-btn sets display:grid, which would beat Tailwind's lg:hidden —
    keep the hamburger mobile-only. */
 @media (min-width: 1024px) { .icon-btn[data-icon-btn="menu"] { display: none; } }
+
+/* Hallmark floor: overflow clip, instant focus, grain */
+html, body { overflow-x: clip; }
+:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
+body::before { content:""; position:fixed; inset:0; z-index:60; pointer-events:none; opacity:.05;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='0.6'/%3E%3C/svg%3E"); }
