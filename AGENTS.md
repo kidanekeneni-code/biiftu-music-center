@@ -33,6 +33,10 @@ use the editor.
 - All app data (users, courses, teachers, plans, attendance, announcements) lives in `src/lib/store.ts`, saved in browser localStorage. Why: the owner asked for a free demo with no paid backend.
 - Shared look (header, footer, page hero, button/field classes) lives in `src/components/site/Layout.tsx`; all pages reuse it. Why: one consistent black/gold style.
 - Student/teacher/admin views are tabs inside the single `/dashboard` route, chosen by the signed-in user's role.
-- Visitor site is one page (`/`) with section ids top/about/courses/works/announcements/contact; nav uses `<Link to="/" hash>`. Only signin/register/dashboard are separate routes.
-- Shared logo rendering stays in `Logo.tsx`, with the supplied source and CDN fallback; motion media stays in `LogoMotionCard.tsx` with viewport loading and playback controls. Why: consistent branding without loading video on the home page.
+- Visitor site is one page (`/`) with section ids top/about/courses/announcements/contact (Teachers/Works hidden until real content exists); nav uses `<Link to="/" hash>`. Only signin/register/dashboard are separate routes.
+- Shared logo rendering stays in `Logo.tsx` (transparent logo; CSS-mask recolour in non-gold palettes). The animated logo video is NOT used in the hero (owner decision).
 - Dark/bright theme: `.dark`/`.light` class on <html>, light tokens in `html.light` in styles.css, choice in localStorage `biiftu-theme`, applied pre-paint by a script in __root head; toggle in `ThemeToggle.tsx`. Why: no flash, one token set for all pages.
+- Three languages in `src/lib/i18n.ts`, Afaan Oromoo default, choice in localStorage `biiftu-lang`. Every new user-visible string needs om/am/en.
+- Five palettes in `src/lib/palette.ts` + tokens in styles.css, Biiftu Gold default, choice in localStorage `biiftu-palette`, picker inside menu/settings only; mobile top bar stays simple (logo, language, theme, bell when signed in, menu), icon buttons uniform 40x40.
+- Notification bell only for signed-in users; opening the list does not clear the count.
+- Never invent phone/email/teachers/class times/photos. Schedule seed times are examples and are labelled as such in the dashboards.
