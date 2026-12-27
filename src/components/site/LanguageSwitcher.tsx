@@ -26,7 +26,7 @@ export function LanguageSwitcher() {
       document.removeEventListener("mousedown", onDown);
       document.removeEventListener("keydown", onKey);
     };
-  }, [open ]);
+  }, [open]);
 
   return (
     <div ref={boxRef} className="relative">
@@ -36,9 +36,18 @@ export function LanguageSwitcher() {
         title={t("lang.label")}
         aria-expanded={open}
         onClick={() => setOpen(!open)}
-        className="icon-btn" data-icon-btn="language"
+        className="icon-btn"
+        data-icon-btn="language"
       >
-        <svg viewBox="0 0 24 24" className="lang-globe" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" aria-hidden="true">
+        <svg
+          viewBox="0 0 24 24"
+          className="lang-globe"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="1.7"
+          strokeLinecap="round"
+          aria-hidden="true"
+        >
           <circle cx="12" cy="12" r="9" />
           <path d="M3 12h18M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18" />
         </svg>
@@ -52,7 +61,10 @@ export function LanguageSwitcher() {
               key={l.code}
               type="button"
               aria-pressed={lang === l.code}
-              onClick={() => { setLang(l.code); setOpen(false); }}
+              onClick={() => {
+                setLang(l.code);
+                setOpen(false);
+              }}
               className={`flex w-full items-center justify-between rounded-lg px-3.5 py-2.5 text-left text-sm transition-colors hover:bg-primary/10 ${lang === l.code ? "bg-primary/10 font-semibold text-primary" : "text-foreground/90"}`}
             >
               <span>{l.label}</span>

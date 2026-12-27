@@ -12,15 +12,29 @@ export function AnnouncementsList() {
         <h3 className="font-display text-2xl text-primary">{t("ann.graduations")}</h3>
         <div className="my-3 h-px bg-border" />
         {grads.length === 0 ? (
-          <p data-testid="no-graduates" className="text-muted-foreground">{t("ann.noGraduates")}</p>
+          <p data-testid="no-graduates" className="text-muted-foreground">
+            {t("ann.noGraduates")}
+          </p>
         ) : (
-          <ul className="space-y-4">{grads.map((a) => <Item key={a.id} {...a} />)}</ul>
+          <ul className="space-y-4">
+            {grads.map((a) => (
+              <Item key={a.id} {...a} />
+            ))}
+          </ul>
         )}
       </div>
       <div className="rounded-2xl border border-border bg-card/50 p-7">
         <h3 className="font-display text-2xl text-primary">{t("ann.news")}</h3>
         <div className="my-3 h-px bg-border" />
-        {general.length === 0 ? <p className="text-muted-foreground">{t("ann.noNews")}</p> : <ul className="space-y-4">{general.map((a) => <Item key={a.id} {...a} />)}</ul>}
+        {general.length === 0 ? (
+          <p className="text-muted-foreground">{t("ann.noNews")}</p>
+        ) : (
+          <ul className="space-y-4">
+            {general.map((a) => (
+              <Item key={a.id} {...a} />
+            ))}
+          </ul>
+        )}
       </div>
     </div>
   );
@@ -32,7 +46,9 @@ function Item(a: Announcement) {
     <li>
       <p className="font-semibold text-foreground">{announcementTitle(a, lang)}</p>
       <p className="text-sm text-muted-foreground">{announcementBody(a, lang)}</p>
-      <p className="mt-1 text-sm text-primary/80">{a.date}, {authorName(a.author, lang)}</p>
+      <p className="mt-1 text-sm text-primary/80">
+        {a.date}, {authorName(a.author, lang)}
+      </p>
     </li>
   );
 }
