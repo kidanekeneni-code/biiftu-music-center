@@ -30,8 +30,16 @@ const dict = {
   "nav.signOut": { om: "Ba'i", am: "ውጣ", en: "Sign out" },
   "nav.menu": { om: "Menyuu", am: "ምናሌ", en: "Menu" },
   "lang.label": { om: "Afaan filadhu", am: "ቋንቋ ይምረጡ", en: "Choose language" },
-  "theme.toDark": { om: "Gara haala dukkanaatti jijjiiri", am: "ወደ ጨለማ ሁኔታ ቀይር", en: "Switch to dark mode" },
-  "theme.toBright": { om: "Gara haala ifaatti jijjiiri", am: "ወደ ብርሃን ሁኔታ ቀይር", en: "Switch to bright mode" },
+  "theme.toDark": {
+    om: "Gara haala dukkanaatti jijjiiri",
+    am: "ወደ ጨለማ ሁኔታ ቀይር",
+    en: "Switch to dark mode",
+  },
+  "theme.toBright": {
+    om: "Gara haala ifaatti jijjiiri",
+    am: "ወደ ብርሃን ሁኔታ ቀይር",
+    en: "Switch to bright mode",
+  },
   "theme.dark": { om: "Haala dukkanaa", am: "ጨለማ ሁኔታ", en: "Dark mode" },
   "theme.bright": { om: "Haala ifaa", am: "ብርሃን ሁኔታ", en: "Bright mode" },
   "palette.title": { om: "Halluu filadhu", am: "ቀለም ይምረጡ", en: "Choose colour theme" },
@@ -40,14 +48,38 @@ const dict = {
   "palette.midnight": { om: "Cuquliisa Halkanii", am: "የሌሊት ሰማያዊ", en: "Midnight Blue" },
   "palette.earth": { om: "Lafa fi Samii", am: "ምድር እና ሰማይ", en: "Earth & Sky" },
   "palette.steel": { om: "Cuquliisa Sibiilaa", am: "የብረት ሰማያዊ", en: "Steel Blue" },
-  "logo.alt": { om: "Alaabaa Giddugala Muuziqaa Biiftu", am: "የቢፍቱ ሙዚቃ ማዕከል አርማ", en: "Biiftu Music Center logo" },
-  "footer.centre": { om: "Giddugala Muuziqaa fi Leenjii", am: "የሙዚቃ እና የሥልጠና ማዕከል", en: "Music and training centre" },
-  "footer.tagline": { om: "Baradhu, shaakali, sagalee qulqulluu uumi.", am: "ይማሩ፣ ይለማመዱ፣ ጥራት ያለው ድምፅ ይፍጠሩ።", en: "Learn, practise and make quality sound." },
+  "logo.alt": {
+    om: "Alaabaa Giddugala Muuziqaa Biiftu",
+    am: "የቢፍቱ ሙዚቃ ማዕከል አርማ",
+    en: "Biiftu Music Center logo",
+  },
+  "footer.centre": {
+    om: "Giddugala Muuziqaa fi Leenjii",
+    am: "የሙዚቃ እና የሥልጠና ማዕከል",
+    en: "Music and training centre",
+  },
+  "footer.tagline": {
+    om: "Baradhu, shaakali, sagalee qulqulluu uumi.",
+    am: "ይማሩ፣ ይለማመዱ፣ ጥራት ያለው ድምፅ ይፍጠሩ።",
+    en: "Learn, practise and make quality sound.",
+  },
   "footer.visitUs": { om: "Nu Daawwadhu", am: "ይጎብኙን", en: "Visit us" },
-  "location": { om: "Dambi Doolloo, Oromiyaa, Itoophiyaa", am: "ደምቢ ዶሎ፣ ኦሮሚያ፣ ኢትዮጵያ", en: "Dembi Dollo, Oromia, Ethiopia" },
-  "footer.openHours": { om: "Wiixata – Sanbata banaa", am: "ከሰኞ እስከ ቅዳሜ ክፍት ነው", en: "Open Monday – Saturday" },
+  location: {
+    om: "Dambi Doolloo, Oromiyaa, Itoophiyaa",
+    am: "ደምቢ ዶሎ፣ ኦሮሚያ፣ ኢትዮጵያ",
+    en: "Dembi Dollo, Oromia, Ethiopia",
+  },
+  "footer.openHours": {
+    om: "Wiixata – Sanbata banaa",
+    am: "ከሰኞ እስከ ቅዳሜ ክፍት ነው",
+    en: "Open Monday – Saturday",
+  },
   "footer.pages": { om: "Fuulawwan", am: "ገጾች", en: "Pages" },
-  "footer.rights": { om: "© 2026 Giddugala Muuziqaa Biiftu. Mirgi hundi eegamaadha.", am: "© 2026 የቢፍቱ ሙዚቃ ማዕከል። መብቱ በሕግ የተጠበቀ ነው።", en: "© 2026 Biiftu Music Center. All rights reserved." },
+  "footer.rights": {
+    om: "© 2026 Giddugala Muuziqaa Biiftu. Mirgi hundi eegamaadha.",
+    am: "© 2026 የቢፍቱ ሙዚቃ ማዕከል። መብቱ በሕግ የተጠበቀ ነው።",
+    en: "© 2026 Biiftu Music Center. All rights reserved.",
+  },
 
   // Home / hero / about
   "hero.subtitle": {
@@ -55,11 +87,19 @@ const dict = {
     am: "በደምቢ ዶሎ፣ ኦሮሚያ፣ ኢትዮጵያ የሚገኝ የሙዚቃ እና የሥልጠና ማዕከል። ይማሩ፣ ይለማመዱ፣ ጥራት ያለው ድምፅ ይፍጠሩ።",
     en: "Music and training centre in Dembi Dollo, Oromia, Ethiopia. Learn, practise and make quality sound.",
   },
-  "hero.fact": { om: "Kiyiboordii, gitaaraa fi sagalee ji'aan Birrii 1,000 irraa eegala. Wiixata–Sanbata banaa.", am: "ኪቦርድ፣ ጊታር እና ድምፅ በወር ከ1,000 ብር ይጀምራል። ሰኞ–ቅዳሜ ክፍት ነው።", en: "Keyboard, guitar and voice from 1,000 ETB a month. Open Monday to Saturday." },
+  "hero.fact": {
+    om: "Kiyiboordii, gitaaraa fi sagalee ji'aan Birrii 1,000 irraa eegala. Wiixata–Sanbata banaa.",
+    am: "ኪቦርድ፣ ጊታር እና ድምፅ በወር ከ1,000 ብር ይጀምራል። ሰኞ–ቅዳሜ ክፍት ነው።",
+    en: "Keyboard, guitar and voice from 1,000 ETB a month. Open Monday to Saturday.",
+  },
   "hero.seeCourses": { om: "Koorsiiwwan ilaali", am: "ትምህርቶችን ይመልከቱ", en: "See courses" },
   "hero.registerNow": { om: "Amma galmaa'i", am: "አሁን ይመዝገቡ", en: "Register now" },
   "about.eyebrow": { om: "Waa'ee keenya", am: "ስለ እኛ", en: "About us" },
-  "about.title": { om: "Dambi Doolloo keessatti mana muuziqaa", am: "በደምቢ ዶሎ የሙዚቃ ቤት", en: "A home for music in Dembi Dollo" },
+  "about.title": {
+    om: "Dambi Doolloo keessatti mana muuziqaa",
+    am: "በደምቢ ዶሎ የሙዚቃ ቤት",
+    en: "A home for music in Dembi Dollo",
+  },
   "about.p1": {
     om: "Biiftuun jechuun “aduu” jechuudha. Muuziqaan magaalaa keenya keessatti akka ifu barbaanna. Kiyiboordii, gitaaraa, sagalee fi qindeessuu muuziqaa barsiisna; meeshaalee sagalee ayyaana keessaniifis ni kireessina.",
     am: "ቢፍቱ ማለት “ፀሐይ” ማለት ነው። ሙዚቃ በከተማችን እንዲበራ እንፈልጋለን። ኪቦርድ፣ ጊታር፣ ድምፅ እና የሙዚቃ ዝግጅት እናስተምራለን፤ ለዝግጅቶችዎ የድምፅ መሣሪያዎችንም እናከራያለን።",
@@ -95,8 +135,16 @@ const dict = {
   "course.keyboard.name": { om: "Kiyiboordii", am: "ኪቦርድ", en: "Keyboard" },
   "course.guitar.name": { om: "Gitaaraa", am: "ጊታር", en: "Guitar" },
   "course.vocal.name": { om: "Leenjii Sagalee", am: "የድምፅ ሥልጠና", en: "Vocal training" },
-  "course.mixer.name": { om: "Miiksarii / Qindeessuu Muuziqaa", am: "ሚክሰር / የሙዚቃ ዝግጅት", en: "Mixer / music arrangement" },
-  "course.rental.name": { om: "Kireeffannaa Meeshaa Muuziqaa", am: "የመሣሪያ ኪራይ", en: "Instrument rental" },
+  "course.mixer.name": {
+    om: "Miiksarii / Qindeessuu Muuziqaa",
+    am: "ሚክሰር / የሙዚቃ ዝግጅት",
+    en: "Mixer / music arrangement",
+  },
+  "course.rental.name": {
+    om: "Kireeffannaa Meeshaa Muuziqaa",
+    am: "የመሣሪያ ኪራይ",
+    en: "Instrument rental",
+  },
   "course.sax.name": { om: "Saaksofoonii", am: "ሳክሶፎን", en: "Saxophone" },
   "course.english.name": { om: "Afaan Ingilizii", am: "የእንግሊዝኛ ቋንቋ", en: "English language" },
   "course.keyboard.price": {
@@ -106,7 +154,11 @@ const dict = {
   },
   "course.guitar.price": { om: "Ji'aan Birrii 1,000", am: "በወር 1,000 ብር", en: "1,000 ETB/month" },
   "course.vocal.price": { om: "Ji'aan Birrii 1,000", am: "በወር 1,000 ብር", en: "1,000 ETB/month" },
-  "course.mixer.price": { om: "Birrii 1,000, ji'a 1", am: "1,000 ብር፣ 1 ወር", en: "1,000 ETB, 1 month" },
+  "course.mixer.price": {
+    om: "Birrii 1,000, ji'a 1",
+    am: "1,000 ብር፣ 1 ወር",
+    en: "1,000 ETB, 1 month",
+  },
   "course.rental.price": {
     om: "Paakeejii guutuu guyyaa tokkoof Birrii 6,000, waaree booda qofa Birrii 3,500",
     am: "ሙሉ ፓኬጅ ለአንድ ቀን 6,000 ብር፣ ከሰዓት በኋላ ብቻ 3,500 ብር",
@@ -114,11 +166,19 @@ const dict = {
   },
   "course.sax.price": { om: "Dhiyootti ni dhufa", am: "በቅርቡ ይመጣል", en: "Coming soon" },
   "course.english.price": { om: "Dhiyootti ni dhufa", am: "በቅርቡ ይመጣል", en: "Coming soon" },
-  "course.keyboard.duration": { om: "Ji'a 6 (yookiin ji'a 3 saffisaan)", am: "6 ወራት (ወይም 3 ወራት በፍጥነት)", en: "6 months (or 3 months fast-track)" },
+  "course.keyboard.duration": {
+    om: "Ji'a 6 (yookiin ji'a 3 saffisaan)",
+    am: "6 ወራት (ወይም 3 ወራት በፍጥነት)",
+    en: "6 months (or 3 months fast-track)",
+  },
   "course.guitar.duration": { om: "Ji'a ji'aan", am: "በየወሩ", en: "Monthly" },
   "course.vocal.duration": { om: "Ji'a ji'aan", am: "በየወሩ", en: "Monthly" },
   "course.mixer.duration": { om: "Ji'a 1", am: "1 ወር", en: "1 month" },
-  "course.rental.duration": { om: "Guyyaa tokko / waaree booda", am: "አንድ ቀን / ከሰዓት በኋላ", en: "One day / afternoon" },
+  "course.rental.duration": {
+    om: "Guyyaa tokko / waaree booda",
+    am: "አንድ ቀን / ከሰዓት በኋላ",
+    en: "One day / afternoon",
+  },
   "course.sax.duration": { om: "—", am: "—", en: "—" },
   "course.english.duration": { om: "—", am: "—", en: "—" },
 
@@ -133,7 +193,11 @@ const dict = {
     en: "No graduates yet — our first graduation announcements will appear here.",
   },
   "ann.noNews": { om: "Ammaaf oduun hin jiru.", am: "እስካሁን ዜና የለም።", en: "No news yet." },
-  "ann.seedTitle": { om: "Marsaa jalqabaatti baga nagaan dhuftan", am: "ወደ መጀመሪያ ዙራችን እንኳን በደህና መጡ", en: "Welcome to our first round" },
+  "ann.seedTitle": {
+    om: "Marsaa jalqabaatti baga nagaan dhuftan",
+    am: "ወደ መጀመሪያ ዙራችን እንኳን በደህና መጡ",
+    en: "Welcome to our first round",
+  },
   "ann.seedBody": {
     om: "Barnoonni marsaa jalqabaa keenyaa eegaleera. Barattoota haaraa hundatti baga nagaan dhuftan!",
     am: "የመጀመሪያ ዙር ትምህርታችን ጀምሯል። ለአዳዲስ ተማሪዎች ሁሉ እንኳን በደህና መጣችሁ!",
@@ -144,7 +208,11 @@ const dict = {
   "role.student": { om: "Barataa", am: "ተማሪ", en: "Student" },
 
   // Need quality sound + contact
-  "sound.title": { om: "Sagalee Qulqulluu Barbaaddaa?", am: "ጥራት ያለው ድምፅ ይፈልጋሉ?", en: "Need Quality Sound?" },
+  "sound.title": {
+    om: "Sagalee Qulqulluu Barbaaddaa?",
+    am: "ጥራት ያለው ድምፅ ይፈልጋሉ?",
+    en: "Need Quality Sound?",
+  },
   "sound.body": {
     om: "Paakeejii sagalee guutuu keenya cidha, waldaa yookiin ayyaana keessaniif kireeffadhaa. Guyyaa guutuu Birrii 6,000, waaree booda qofa Birrii 3,500.",
     am: "ሙሉ የድምፅ ፓኬጃችንን ለሠርግ፣ ለቤተ ክርስቲያን ወይም ለዝግጅትዎ ይከራዩ። ሙሉ ቀን 6,000 ብር፣ ከሰዓት በኋላ ብቻ 3,500 ብር።",
@@ -163,7 +231,11 @@ const dict = {
     en: "This is a demo form. Please also visit us at the centre.",
   },
   "contact.yourName": { om: "Maqaa kee", am: "ስምዎ", en: "Your name" },
-  "contact.phoneOrEmail": { om: "Bilbila yookiin imeelii", am: "ስልክ ወይም ኢሜይል", en: "Phone or email" },
+  "contact.phoneOrEmail": {
+    om: "Bilbila yookiin imeelii",
+    am: "ስልክ ወይም ኢሜይል",
+    en: "Phone or email",
+  },
   "contact.yourMessage": { om: "Ergaa kee", am: "መልእክትዎ", en: "Your message" },
   "contact.send": { om: "Ergi", am: "ላክ", en: "Send" },
 
@@ -186,8 +258,16 @@ const dict = {
   "form.course": { om: "Koorsii", am: "ትምህርት", en: "Course" },
   "register.chooseCourse": { om: "Koorsii filadhu", am: "ትምህርት ይምረጡ", en: "Choose a course" },
   "register.button": { om: "Galmaa'i", am: "ይመዝገቡ", en: "Register" },
-  "error.name": { om: "Maaloo maqaa kee guutuu galchi.", am: "እባክዎ ሙሉ ስምዎን ያስገቡ።", en: "Please enter your full name." },
-  "error.email": { om: "Maaloo teessoo imeelii sirrii galchi.", am: "እባክዎ ትክክለኛ የኢሜይል አድራሻ ያስገቡ።", en: "Please enter a valid email address." },
+  "error.name": {
+    om: "Maaloo maqaa kee guutuu galchi.",
+    am: "እባክዎ ሙሉ ስምዎን ያስገቡ።",
+    en: "Please enter your full name.",
+  },
+  "error.email": {
+    om: "Maaloo teessoo imeelii sirrii galchi.",
+    am: "እባክዎ ትክክለኛ የኢሜይል አድራሻ ያስገቡ።",
+    en: "Please enter a valid email address.",
+  },
   "error.password": {
     om: "Jechi icciitii yoo xiqqaate qubee 6 qabaachuu qaba.",
     am: "የይለፍ ቃሉ ቢያንስ 6 ቁምፊዎች መሆን አለበት።",
@@ -198,17 +278,37 @@ const dict = {
     am: "ይህ ኢሜይል አስቀድሞ ተመዝግቧል። እባክዎ ይግቡ።",
     en: "This email is already registered. Please sign in.",
   },
-  "error.course": { om: "Maaloo koorsii jiru filadhu.", am: "እባክዎ የሚገኝ ትምህርት ይምረጡ።", en: "Please choose an available course." },
+  "error.course": {
+    om: "Maaloo koorsii jiru filadhu.",
+    am: "እባክዎ የሚገኝ ትምህርት ይምረጡ።",
+    en: "Please choose an available course.",
+  },
 
   // Notification bell + notification texts
   "bell.title": { om: "Beeksisawwan", am: "ማሳወቂያዎች", en: "Notifications" },
-  "bell.markAllRead": { om: "Hundaa akka dubbifameetti mallatteessi", am: "ሁሉንም እንደተነበበ ምልክት አድርግ", en: "Mark all as read" },
+  "bell.markAllRead": {
+    om: "Hundaa akka dubbifameetti mallatteessi",
+    am: "ሁሉንም እንደተነበበ ምልክት አድርግ",
+    en: "Mark all as read",
+  },
   "bell.clearAll": { om: "Hundaa haqi", am: "ሁሉንም አጽዳ", en: "Clear all" },
-  "bell.empty": { om: "Ammaaf beeksisni hin jiru.", am: "እስካሁን ማሳወቂያ የለም።", en: "No notifications yet." },
+  "bell.empty": {
+    om: "Ammaaf beeksisni hin jiru.",
+    am: "እስካሁን ማሳወቂያ የለም።",
+    en: "No notifications yet.",
+  },
   "bell.delete": { om: "Haqi", am: "ሰርዝ", en: "Delete" },
-  "bell.deleteOne": { om: "Beeksisa haqi: {title}", am: "ማሳወቂያ ሰርዝ፦ {title}", en: "Delete notification: {title}" },
+  "bell.deleteOne": {
+    om: "Beeksisa haqi: {title}",
+    am: "ማሳወቂያ ሰርዝ፦ {title}",
+    en: "Delete notification: {title}",
+  },
   "bell.unread": { om: "Hin dubbifamne", am: "ያልተነበበ", en: "Unread" },
-  "notif.welcomeTitle": { om: "Gara Biiftuutti baga nagaan dhufte", am: "ወደ ቢፍቱ እንኳን በደህና መጡ", en: "Welcome to Biiftu" },
+  "notif.welcomeTitle": {
+    om: "Gara Biiftuutti baga nagaan dhufte",
+    am: "ወደ ቢፍቱ እንኳን በደህና መጡ",
+    en: "Welcome to Biiftu",
+  },
   "notif.welcomeStudent": {
     om: "Marsaa jalqabaa keenyaatti baga nagaan dhufte. Barnoonni eegaleera — sagantaa kee ilaali.",
     am: "ወደ መጀመሪያ ዙራችን እንኳን በደህና መጡ። ትምህርት ጀምሯል — መርሃ ግብርዎን ይመልከቱ።",
@@ -235,13 +335,25 @@ const dict = {
     am: "{name} ለ{course} ተመዝግቧል።",
     en: "{name} registered for {course}.",
   },
-  "notif.announcementTitle": { om: "Beeksisa haaraa: {title}", am: "አዲስ ማስታወቂያ፦ {title}", en: "New announcement: {title}" },
+  "notif.announcementTitle": {
+    om: "Beeksisa haaraa: {title}",
+    am: "አዲስ ማስታወቂያ፦ {title}",
+    en: "New announcement: {title}",
+  },
   "notif.graduationTitle": { om: "Eebba: {title}", am: "ምረቃ፦ {title}", en: "Graduation: {title}" },
 
   // Dashboard shared
   "dash.eyebrow": { om: "Daashboordii {role}", am: "የ{role} ዳሽቦርድ", en: "{role} dashboard" },
-  "dash.welcome": { om: "Baga nagaan dhufte, {name}", am: "እንኳን በደህና መጡ፣ {name}", en: "Welcome, {name}" },
-  "dash.nothingYet": { om: "Ammaaf asitti homtuu hin jiru.", am: "እስካሁን እዚህ ምንም የለም።", en: "Nothing here yet." },
+  "dash.welcome": {
+    om: "Baga nagaan dhufte, {name}",
+    am: "እንኳን በደህና መጡ፣ {name}",
+    en: "Welcome, {name}",
+  },
+  "dash.nothingYet": {
+    om: "Ammaaf asitti homtuu hin jiru.",
+    am: "እስካሁን እዚህ ምንም የለም።",
+    en: "Nothing here yet.",
+  },
   "dash.remove": { om: "Haqi", am: "አስወግድ", en: "Remove" },
   "dash.add": { om: "Dabali", am: "ጨምር", en: "Add" },
   "dash.cancel": { om: "Dhiisi", am: "ሰርዝ", en: "Cancel" },
@@ -253,7 +365,11 @@ const dict = {
   "day.Friday": { om: "Jimaata", am: "አርብ", en: "Friday" },
   "day.Saturday": { om: "Sanbata", am: "ቅዳሜ", en: "Saturday" },
   "day.Sunday": { om: "Dilbata", am: "እሁድ", en: "Sunday" },
-  "plan.note.p1": { om: "Iskeelii fi shaakala qubaa", am: "ስኬል እና የጣት ልምምድ", en: "Scales and finger practice" },
+  "plan.note.p1": {
+    om: "Iskeelii fi shaakala qubaa",
+    am: "ስኬል እና የጣት ልምምድ",
+    en: "Scales and finger practice",
+  },
   "plan.note.p2": { om: "Sirboota salphaa", am: "ቀላል ዘፈኖች", en: "Simple songs" },
   "plan.note.p3": { om: "Koordiiwwan bu'uuraa", am: "መሰረታዊ ኮርዶች", en: "Basic chords" },
   "plan.note.p4": { om: "Hargansuu fi ho'isuu", am: "መተንፈስ እና ማሞቅ", en: "Breathing and warm-up" },
@@ -261,16 +377,44 @@ const dict = {
 
   // Student
   "student.myCourse": { om: "Koorsii koo", am: "ትምህርቴ", en: "My course" },
-  "student.sessionsPlanned": { om: "Sagantaawwan qophaa'an", am: "የታቀዱ ክፍለ ጊዜያት", en: "Sessions planned" },
-  "student.classesAttended": { om: "Barnoota irratti argame", am: "የተገኘባቸው ትምህርቶች", en: "Classes attended" },
-  "student.classesRecorded": { om: "Barnoota galmaa'e", am: "የተመዘገቡ ትምህርቶች", en: "Classes recorded" },
+  "student.sessionsPlanned": {
+    om: "Sagantaawwan qophaa'an",
+    am: "የታቀዱ ክፍለ ጊዜያት",
+    en: "Sessions planned",
+  },
+  "student.classesAttended": {
+    om: "Barnoota irratti argame",
+    am: "የተገኘባቸው ትምህርቶች",
+    en: "Classes attended",
+  },
+  "student.classesRecorded": {
+    om: "Barnoota galmaa'e",
+    am: "የተመዘገቡ ትምህርቶች",
+    en: "Classes recorded",
+  },
   "student.myCourses": { om: "Koorsiiwwan koo", am: "ትምህርቶቼ", en: "My Courses" },
   "dash.schedule": { om: "Sagantaa", am: "መርሃ ግብር", en: "Schedule" },
   "dash.attendance": { om: "Argama", am: "መገኘት", en: "Attendance" },
-  "student.duration": { om: "Yeroo: {duration}", am: "ቆይታ፦ {duration}", en: "Duration: {duration}" },
-  "student.registered": { om: "Galmaa'e: {date}", am: "የተመዘገበበት፦ {date}", en: "Registered: {date}" },
-  "student.noCourse": { om: "Ammaaf koorsiin hin jiru.", am: "እስካሁን ትምህርት የለም።", en: "No course yet." },
-  "dash.schedulePlanning": { om: "Sagantaa / Karoora", am: "መርሃ ግብር / እቅድ", en: "Schedule / Planning" },
+  "student.duration": {
+    om: "Yeroo: {duration}",
+    am: "ቆይታ፦ {duration}",
+    en: "Duration: {duration}",
+  },
+  "student.registered": {
+    om: "Galmaa'e: {date}",
+    am: "የተመዘገበበት፦ {date}",
+    en: "Registered: {date}",
+  },
+  "student.noCourse": {
+    om: "Ammaaf koorsiin hin jiru.",
+    am: "እስካሁን ትምህርት የለም።",
+    en: "No course yet.",
+  },
+  "dash.schedulePlanning": {
+    om: "Sagantaa / Karoora",
+    am: "መርሃ ግብር / እቅድ",
+    en: "Schedule / Planning",
+  },
   "dash.day": { om: "Guyyaa", am: "ቀን", en: "Day" },
   "dash.time": { om: "Yeroo", am: "ሰዓት", en: "Time" },
   "dash.plan": { om: "Karoora", am: "እቅድ", en: "Plan" },
@@ -288,24 +432,49 @@ const dict = {
   "teacher.myClasses": { om: "Kutaawwan koo", am: "ክፍሎቼ", en: "My Classes" },
   "teacher.myStudents": { om: "Barattoota koo", am: "ተማሪዎቼ", en: "My students" },
   "dash.planning": { om: "Karoora", am: "እቅድ", en: "Planning" },
+  "dash.demoScheduleNote": {
+    om: "Yeroon kun fakkeenya qofa; yeroo dhugaa giddugalichi ni mirkaneessa.",
+    am: "እነዚህ ሰዓታት ለምሳሌ ብቻ ናቸው፤ እውነተኛውን ሰዓት ማዕከሉ ያረጋግጣል።",
+    en: "These times are examples only; the centre will confirm the real times.",
+  },
   "teacher.noClasses": {
     om: "Ammaaf kutaan siif hin ramadamne. Bulchaa gaafadhu.",
     am: "እስካሁን ክፍል አልተመደበልዎትም። አስተዳዳሪውን ይጠይቁ።",
     en: "No classes assigned yet. Ask the admin.",
   },
-  "teacher.studentCount": { om: "Barattoota {count}", am: "{count} ተማሪ(ዎች)", en: "{count} student(s)" },
-  "teacher.markAttendance": { om: "Argama mallatteessi", am: "መገኘት ምልክት አድርግ", en: "Mark attendance" },
+  "teacher.studentCount": {
+    om: "Barattoota {count}",
+    am: "{count} ተማሪ(ዎች)",
+    en: "{count} student(s)",
+  },
+  "teacher.markAttendance": {
+    om: "Argama mallatteessi",
+    am: "መገኘት ምልክት አድርግ",
+    en: "Mark attendance",
+  },
   "dash.class": { om: "Kutaa", am: "ክፍል", en: "Class" },
   "dash.student": { om: "Barataa", am: "ተማሪ", en: "Student" },
   "teacher.saveAttendance": { om: "Argama olkaa'i", am: "መገኘትን አስቀምጥ", en: "Save attendance" },
-  "teacher.attendanceSaved": { om: "Argamni olkaa'ameera.", am: "መገኘቱ ተቀምጧል።", en: "Attendance saved." },
-  "dash.planningSchedule": { om: "Karoora / Sagantaa", am: "እቅድ / መርሃ ግብር", en: "Planning / Schedule" },
+  "teacher.attendanceSaved": {
+    om: "Argamni olkaa'ameera.",
+    am: "መገኘቱ ተቀምጧል።",
+    en: "Attendance saved.",
+  },
+  "dash.planningSchedule": {
+    om: "Karoora / Sagantaa",
+    am: "እቅድ / መርሃ ግብር",
+    en: "Planning / Schedule",
+  },
   "dash.whatWeWillDo": { om: "Waan hojjennu", am: "የምንሰራው", en: "What we will do" },
 
   // Announcement editor
   "annEditor.title": { om: "Beeksisa maxxansi", am: "ማስታወቂያ ለጥፍ", en: "Post announcement" },
   "annEditor.type": { om: "Gosa", am: "ዓይነት", en: "Type" },
-  "annEditor.graduation": { om: "Beeksisa eebbaa", am: "የምረቃ ማስታወቂያ", en: "Graduation announcement" },
+  "annEditor.graduation": {
+    om: "Beeksisa eebbaa",
+    am: "የምረቃ ማስታወቂያ",
+    en: "Graduation announcement",
+  },
   "annEditor.general": { om: "Oduu waliigalaa", am: "አጠቃላይ ዜና", en: "General news" },
   "annEditor.titleField": { om: "Mata duree", am: "ርዕስ", en: "Title" },
   "annEditor.message": { om: "Ergaa", am: "መልእክት", en: "Message" },
@@ -318,7 +487,11 @@ const dict = {
   "admin.teachers": { om: "Barsiisota", am: "አስተማሪዎች", en: "Teachers" },
   "admin.coursesOpen": { om: "Koorsiiwwan banaa", am: "ክፍት ትምህርቶች", en: "Courses open" },
   "admin.registrations": { om: "Galmeewwan", am: "ምዝገባዎች", en: "Registrations" },
-  "admin.resetDemo": { om: "Deetaa yaalii haaromsi", am: "የሙከራ ውሂብን ዳግም አስጀምር", en: "Reset demo data" },
+  "admin.resetDemo": {
+    om: "Deetaa yaalii haaromsi",
+    am: "የሙከራ ውሂብን ዳግም አስጀምር",
+    en: "Reset demo data",
+  },
   "admin.resetConfirm": {
     om: "Deetaa yaalii hunda haaromsuu barbaaddaa?",
     am: "ሁሉንም የሙከራ ውሂብ ዳግም ማስጀመር ይፈልጋሉ?",
@@ -336,7 +509,11 @@ const dict = {
     en: "Subject (e.g. Guitar)",
   },
   "teachers.email": { om: "Imeelii barsiisaa", am: "የአስተማሪ ኢሜይል", en: "Teacher email" },
-  "teachers.emailPlaceholder": { om: "Imeelii (dirqama miti)", am: "ኢሜይል (አማራጭ)", en: "Email (optional)" },
+  "teachers.emailPlaceholder": {
+    om: "Imeelii (dirqama miti)",
+    am: "ኢሜይል (አማራጭ)",
+    en: "Email (optional)",
+  },
   "teachers.classes": { om: "Kutaawwan", am: "ክፍሎች", en: "Classes" },
   "teachers.saveChanges": { om: "Jijjiirama olkaa'i", am: "ለውጦቹን አስቀምጥ", en: "Save changes" },
   "teachers.add": { om: "Barsiisaa dabali", am: "አስተማሪ ጨምር", en: "Add teacher" },
@@ -345,7 +522,11 @@ const dict = {
     am: "አስተማሪው እንዲገባ፣ ተመሳሳይ ኢሜይልን እንደ አስተማሪ መለያ ይጠቀሙ።",
     en: "To let a teacher sign in, use the same email as a teacher account.",
   },
-  "teachers.placeholderName": { om: "Barsiisaa — kan dabalamu", am: "አስተማሪ — የሚጨመር", en: "Teacher — to be added" },
+  "teachers.placeholderName": {
+    om: "Barsiisaa — kan dabalamu",
+    am: "አስተማሪ — የሚጨመር",
+    en: "Teacher — to be added",
+  },
   "coursesAdmin.price": { om: "Gatii", am: "ዋጋ", en: "Price" },
   "coursesAdmin.duration": { om: "Yeroo", am: "ቆይታ", en: "Duration" },
   "coursesAdmin.priceFor": { om: "Gatii {name}f", am: "ለ{name} ዋጋ", en: "Price for {name}" },
@@ -361,7 +542,11 @@ const dict = {
     en: "The page you're looking for doesn't exist or has been moved.",
   },
   "error.goHome": { om: "Gara manaatti deebi'i", am: "ወደ መነሻ ተመለስ", en: "Go home" },
-  "error.loadTitle": { om: "Fuulli kun hin banamne", am: "ይህ ገጽ አልተጫነም", en: "This page didn't load" },
+  "error.loadTitle": {
+    om: "Fuulli kun hin banamne",
+    am: "ይህ ገጽ አልተጫነም",
+    en: "This page didn't load",
+  },
   "error.loadBody": {
     om: "Gama keenyaan rakkoon uumameera. Haaromsuu yookiin gara manaatti deebi'uu yaali.",
     am: "በእኛ በኩል ችግር ተፈጥሯል። እባክዎ እንደገና ይጫኑ ወይም ወደ መነሻ ይመለሱ።",
@@ -392,21 +577,37 @@ function load() {
   try {
     const saved = window.localStorage.getItem(LANG_KEY);
     if (saved === "om" || saved === "am" || saved === "en") current = saved;
-  } catch { /* keep the Afaan Oromoo default */ }
+  } catch {
+    /* keep the Afaan Oromoo default */
+  }
 }
 
 export function setLang(lang: Lang) {
   load();
   current = lang;
-  try { window.localStorage.setItem(LANG_KEY, lang); } catch { /* ignore */ }
-  try { document.documentElement.lang = lang; } catch { /* ignore */ }
+  try {
+    window.localStorage.setItem(LANG_KEY, lang);
+  } catch {
+    /* ignore */
+  }
+  try {
+    document.documentElement.lang = lang;
+  } catch {
+    /* ignore */
+  }
   listeners.forEach((l) => l());
 }
 
 export function useLang() {
   const lang = useSyncExternalStore(
-    (l) => { listeners.add(l); return () => listeners.delete(l); },
-    () => { load(); return current; },
+    (l) => {
+      listeners.add(l);
+      return () => listeners.delete(l);
+    },
+    () => {
+      load();
+      return current;
+    },
     () => DEFAULT_LANG,
   );
   const t = (key: TKey, params?: Record<string, string | number>) => translate(lang, key, params);
@@ -447,10 +648,14 @@ export function planNote(plan: PlanItem, lang: Lang): string {
 /** The seeded welcome announcement shows translated; announcements people
  *  post themselves show exactly as they wrote them. */
 export function announcementTitle(a: Announcement, lang: Lang): string {
-  return a.id === "a1" && a.title === dict["ann.seedTitle"].en ? translate(lang, "ann.seedTitle") : a.title;
+  return a.id === "a1" && a.title === dict["ann.seedTitle"].en
+    ? translate(lang, "ann.seedTitle")
+    : a.title;
 }
 export function announcementBody(a: Announcement, lang: Lang): string {
-  return a.id === "a1" && a.body === dict["ann.seedBody"].en ? translate(lang, "ann.seedBody") : a.body;
+  return a.id === "a1" && a.body === dict["ann.seedBody"].en
+    ? translate(lang, "ann.seedBody")
+    : a.body;
 }
 export function authorName(author: string, lang: Lang): string {
   if (author === "Admin") return translate(lang, "role.admin");
@@ -460,7 +665,11 @@ export function authorName(author: string, lang: Lang): string {
 /** Notification title/body in the current language. New notifications carry
  *  a kind + params; older saved ones (English text only) are matched against
  *  the known patterns so they still translate. */
-export function notificationText(n: AppNotification, courses: Course[], lang: Lang): { title: string; body: string } {
+export function notificationText(
+  n: AppNotification,
+  courses: Course[],
+  lang: Lang,
+): { title: string; body: string } {
   const course = (idOrName: string) => {
     const byId = courses.find((c) => c.id === idOrName);
     if (byId) return courseName(byId, lang);
@@ -469,34 +678,70 @@ export function notificationText(n: AppNotification, courses: Course[], lang: La
   };
   switch (n.kind) {
     case "welcome-student":
-      return { title: translate(lang, "notif.welcomeTitle"), body: translate(lang, "notif.welcomeStudent") };
+      return {
+        title: translate(lang, "notif.welcomeTitle"),
+        body: translate(lang, "notif.welcomeStudent"),
+      };
     case "welcome-teacher":
-      return { title: translate(lang, "notif.welcomeTitle"), body: translate(lang, "notif.welcomeTeacher") };
+      return {
+        title: translate(lang, "notif.welcomeTitle"),
+        body: translate(lang, "notif.welcomeTeacher"),
+      };
     case "welcome-admin":
-      return { title: translate(lang, "notif.welcomeTitle"), body: translate(lang, "notif.welcomeAdmin") };
+      return {
+        title: translate(lang, "notif.welcomeTitle"),
+        body: translate(lang, "notif.welcomeAdmin"),
+      };
     case "welcome-registered":
       return {
         title: translate(lang, "notif.welcomeTitle"),
-        body: translate(lang, "notif.welcomeRegistered", { name: n.params?.name ?? "", course: course(n.params?.courseId ?? "") }),
+        body: translate(lang, "notif.welcomeRegistered", {
+          name: n.params?.["name"] ?? "",
+          course: course(n.params?.["courseId"] ?? ""),
+        }),
       };
     case "new-registration":
       return {
         title: translate(lang, "notif.newRegistrationTitle"),
-        body: translate(lang, "notif.newRegistrationBody", { name: n.params?.name ?? "", course: course(n.params?.courseId ?? "") }),
+        body: translate(lang, "notif.newRegistrationBody", {
+          name: n.params?.["name"] ?? "",
+          course: course(n.params?.["courseId"] ?? ""),
+        }),
       };
     case "announcement":
-      return { title: translate(lang, "notif.announcementTitle", { title: n.params?.title ?? "" }), body: n.body };
+      return {
+        title: translate(lang, "notif.announcementTitle", { title: n.params?.["title"] ?? "" }),
+        body: n.body,
+      };
     case "graduation":
-      return { title: translate(lang, "notif.graduationTitle", { title: n.params?.title ?? "" }), body: n.body };
+      return {
+        title: translate(lang, "notif.graduationTitle", { title: n.params?.["title"] ?? "" }),
+        body: n.body,
+      };
   }
   // Older saved notifications: known seed ids first.
-  if (n.id === "n-welcome-student") return { title: translate(lang, "notif.welcomeTitle"), body: translate(lang, "notif.welcomeStudent") };
-  if (n.id === "n-welcome-teacher") return { title: translate(lang, "notif.welcomeTitle"), body: translate(lang, "notif.welcomeTeacher") };
-  if (n.id === "n-welcome-admin") return { title: translate(lang, "notif.welcomeTitle"), body: translate(lang, "notif.welcomeAdmin") };
+  if (n.id === "n-welcome-student")
+    return {
+      title: translate(lang, "notif.welcomeTitle"),
+      body: translate(lang, "notif.welcomeStudent"),
+    };
+  if (n.id === "n-welcome-teacher")
+    return {
+      title: translate(lang, "notif.welcomeTitle"),
+      body: translate(lang, "notif.welcomeTeacher"),
+    };
+  if (n.id === "n-welcome-admin")
+    return {
+      title: translate(lang, "notif.welcomeTitle"),
+      body: translate(lang, "notif.welcomeAdmin"),
+    };
   if (n.id === "n-reg-demo") {
     return {
       title: translate(lang, "notif.newRegistrationTitle"),
-      body: translate(lang, "notif.newRegistrationBody", { name: "Demo Student", course: course("keyboard") }),
+      body: translate(lang, "notif.newRegistrationBody", {
+        name: "Demo Student",
+        course: course("keyboard"),
+      }),
     };
   }
   // Then the English patterns the app used to write.
@@ -504,21 +749,37 @@ export function notificationText(n: AppNotification, courses: Course[], lang: La
   if (n.title === "New registration" && reg) {
     return {
       title: translate(lang, "notif.newRegistrationTitle"),
-      body: translate(lang, "notif.newRegistrationBody", { name: reg[1] ?? "", course: course(reg[2] ?? "") }),
+      body: translate(lang, "notif.newRegistrationBody", {
+        name: reg[1] ?? "",
+        course: course(reg[2] ?? ""),
+      }),
     };
   }
   const wel = /^Welcome, (.+)! You are registered for (.+)\.$/.exec(n.body);
   if (n.title === "Welcome to Biiftu" && wel) {
     return {
       title: translate(lang, "notif.welcomeTitle"),
-      body: translate(lang, "notif.welcomeRegistered", { name: wel[1] ?? "", course: course(wel[2] ?? "") }),
+      body: translate(lang, "notif.welcomeRegistered", {
+        name: wel[1] ?? "",
+        course: course(wel[2] ?? ""),
+      }),
     };
   }
   if (n.title.startsWith("New announcement: ")) {
-    return { title: translate(lang, "notif.announcementTitle", { title: n.title.slice("New announcement: ".length) }), body: n.body };
+    return {
+      title: translate(lang, "notif.announcementTitle", {
+        title: n.title.slice("New announcement: ".length),
+      }),
+      body: n.body,
+    };
   }
   if (n.title.startsWith("Graduation: ")) {
-    return { title: translate(lang, "notif.graduationTitle", { title: n.title.slice("Graduation: ".length) }), body: n.body };
+    return {
+      title: translate(lang, "notif.graduationTitle", {
+        title: n.title.slice("Graduation: ".length),
+      }),
+      body: n.body,
+    };
   }
   return { title: n.title, body: n.body };
 }

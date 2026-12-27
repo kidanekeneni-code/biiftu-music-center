@@ -13,11 +13,36 @@ export const PALETTE_KEY = "biiftu-palette";
 export const DEFAULT_PALETTE: Palette = "gold";
 
 export const PALETTES: { id: Palette; nameKey: TKey; swatches: string[]; heroImage: string }[] = [
-  { id: "gold", nameKey: "palette.gold", swatches: ["#000000", "#D4AF37", "#FFF6E9"], heroImage: "/images/hero-studio.jpg" },
-  { id: "emerald", nameKey: "palette.emerald", swatches: ["#060B0A", "#007342", "#B0FCCE", "#2BFFF8"], heroImage: "/images/hero-emerald.jpg" },
-  { id: "midnight", nameKey: "palette.midnight", swatches: ["#141033", "#2631AD", "#7F24E7", "#2AFFCC"], heroImage: "/images/hero-midnight.jpg" },
-  { id: "earth", nameKey: "palette.earth", swatches: ["#4A3028", "#967060", "#A9D8FF", "#426B8F"], heroImage: "/images/hero-earth.jpg" },
-  { id: "steel", nameKey: "palette.steel", swatches: ["#101820", "#354B60", "#7394AC", "#B8D0DE"], heroImage: "/images/hero-steel.jpg" },
+  {
+    id: "gold",
+    nameKey: "palette.gold",
+    swatches: ["#000000", "#D4AF37", "#FFF6E9"],
+    heroImage: "/images/hero-studio.jpg",
+  },
+  {
+    id: "emerald",
+    nameKey: "palette.emerald",
+    swatches: ["#060B0A", "#007342", "#B0FCCE", "#2BFFF8"],
+    heroImage: "/images/hero-emerald.jpg",
+  },
+  {
+    id: "midnight",
+    nameKey: "palette.midnight",
+    swatches: ["#141033", "#2631AD", "#7F24E7", "#2AFFCC"],
+    heroImage: "/images/hero-midnight.jpg",
+  },
+  {
+    id: "earth",
+    nameKey: "palette.earth",
+    swatches: ["#4A3028", "#967060", "#A9D8FF", "#426B8F"],
+    heroImage: "/images/hero-earth.jpg",
+  },
+  {
+    id: "steel",
+    nameKey: "palette.steel",
+    swatches: ["#101820", "#354B60", "#7394AC", "#B8D0DE"],
+    heroImage: "/images/hero-steel.jpg",
+  },
 ];
 
 const isPalette = (v: string | null): v is Palette =>
@@ -33,26 +58,40 @@ function load() {
   try {
     const saved = window.localStorage.getItem(PALETTE_KEY);
     if (isPalette(saved)) current = saved;
-  } catch { /* keep the gold default */ }
+  } catch {
+    /* keep the gold default */
+  }
 }
 
 export function setPalette(palette: Palette) {
   load();
   current = palette;
-  try { window.localStorage.setItem(PALETTE_KEY, palette); } catch { /* ignore */ }
+  try {
+    window.localStorage.setItem(PALETTE_KEY, palette);
+  } catch {
+    /* ignore */
+  }
   try {
     const el = document.documentElement;
-    el.dataset.palette = palette;
+    el.dataset["palette"] = palette;
     el.classList.add("palette-anim");
     window.setTimeout(() => el.classList.remove("palette-anim"), 680);
-  } catch { /* ignore */ }
+  } catch {
+    /* ignore */
+  }
   listeners.forEach((l) => l());
 }
 
 export function usePalette() {
   const palette = useSyncExternalStore(
-    (l) => { listeners.add(l); return () => listeners.delete(l); },
-    () => { load(); return current; },
+    (l) => {
+      listeners.add(l);
+      return () => listeners.delete(l);
+    },
+    () => {
+      load();
+      return current;
+    },
     () => DEFAULT_PALETTE,
   );
   const heroImage = PALETTES.find((p) => p.id === palette)?.heroImage ?? "/images/hero-studio.jpg";
